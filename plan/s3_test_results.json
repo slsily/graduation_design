@@ -1,0 +1,31 @@
+{
+  "tests_run": 48,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "preexisting_file_changes": [
+    "frea\\scenario\\__init__.py",
+    "frea\\scenario\\config\\fppo_adv_band_legacy_eval.yaml",
+    "frea\\scenario\\config\\fppo_adv_band_legacy_train.yaml",
+    "frea\\scenario\\config\\fppo_adv_band_paper_core_eval.yaml",
+    "frea\\scenario\\config\\fppo_adv_band_paper_core_train.yaml",
+    "frea\\scenario\\config\\fppo_adv_pcpo_band_legacy_eval.yaml",
+    "frea\\scenario\\config\\fppo_adv_pcpo_band_legacy_train.yaml",
+    "frea\\scenario\\config\\fppo_adv_pcpo_legacy_eval.yaml",
+    "frea\\scenario\\config\\fppo_adv_pcpo_legacy_train.yaml"
+  ],
+  "unexpected_changes": [],
+  "old_file_count_before": 41395,
+  "old_file_count_after": 41395,
+  "old_metadata_changes": [],
+  "config_header_only_hash_checks": {
+    "frea\\scenario\\config\\fppo_adv_band_legacy_eval.yaml": true,
+    "frea\\scenario\\config\\fppo_adv_band_legacy_train.yaml": true,
+    "frea\\scenario\\config\\fppo_adv_band_paper_core_eval.yaml": true,
+    "frea\\scenario\\config\\fppo_adv_band_paper_core_train.yaml": true,
+    "frea\\scenario\\config\\fppo_adv_pcpo_band_legacy_eval.yaml": true,
+    "frea\\scenario\\config\\fppo_adv_pcpo_band_legacy_train.yaml": true,
+    "frea\\scenario\\config\\fppo_adv_pcpo_legacy_eval.yaml": true,
+    "frea\\scenario\\config\\fppo_adv_pcpo_legacy_train.yaml": true
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "town": "Town02",
+  "agent": "expert",
+  "policy": "fppo_adv",
+  "mode": "eval",
+  "scope": "current Baseline environment + migration smoke",
+  "updates": [],
+  "loads": [],
+  "ok": false,
+  "error": "Traceback (most recent call last):\n  File \"D:\\work\\cug\\paper\\FREA\\tools\\run_s4_smoke.py\", line 64, in <module>\n    raise RuntimeError('CLI reported failure: '+str(context['err_list']))\nRuntimeError: CLI reported failure: [['expert.yaml', 'D:\\\\work\\\\cug\\\\paper\\\\FREA\\\\log\\\\s4_smoke\\\\configs\\\\fppo_adv_eval.yaml', 'Traceback (most recent call last):\\n  File \"D:\\\\work\\\\cug\\\\paper\\\\FREA\\\\scripts\\\\run.py\", line 91, in <module>\\n    runner.run()\\n  File \"D:\\\\work\\\\cug\\\\paper\\\\FREA\\\\frea\\\\carla_runner.py\", line 438, in run\\n    self._init_world(m_i)\\n  File \"D:\\\\work\\\\cug\\\\paper\\\\FREA\\\\frea\\\\carla_runner.py\", line 206, in _init_world\\n    self.world.apply_settings(settings)\\nRuntimeError: time-out of 15000ms while waiting for the simulator, make sure the simulator is ready and connected to localhost:2010\\n']]\n",
+  "cleanup_error": "RuntimeError('time-out of 15000ms while waiting for the simulator, make sure the simulator is ready and connected to localhost:2010')",
+  "checkpoints": [
+    {
+      "path": "D:\\work\\cug\\paper\\FREA\\log\\s4_smoke\\models\\fppo_adv\\expert_rule-based_seed0\\Scenario9_Town02\\model.fppo_adv.cbv.0002.torch",
+      "sha256": "7753201aafd9164947541a800920c70f6014728374a5cc0514c795afc0aa77f4"
+    },
+    {
+      "path": "D:\\work\\cug\\paper\\FREA\\log\\s4_smoke\\models\\fppo_adv\\expert_rule-based_seed0\\Scenario9_Town02\\model.fppo_adv.cbv.0003.torch",
+      "sha256": "e8c65fbf8eccbc29efb60af89ad0efb7cd016a6694ca2980132961b087d85617"
+    }
+  ]
+}

@@ -14,6 +14,10 @@ from frea.scenario.scenario_policy.rl.ppo import PPO
 from frea.scenario.scenario_policy.rl.fppo_adv import FPPOAdv
 from frea.scenario.scenario_policy.rl.fppo_rs import FPPORs
 
+from frea.scenario.scenario_policy.rl.fppo_boundary import (
+    FPPOAdvBandLegacy, FPPOAdvPCPOLegacy, FPPOAdvPCPOBandLegacy, FPPOAdvBandPaperCore,
+)
+
 
 SCENARIO_POLICY_LIST = {
     'standard': DummyPolicy,
@@ -21,4 +25,8 @@ SCENARIO_POLICY_LIST = {
     'ppo': PPO,
     'fppo_adv': FPPOAdv,
     'fppo_rs': FPPORs,
+    'fppo_adv_band_legacy': FPPOAdvBandLegacy,
+    'fppo_adv_pcpo_legacy': FPPOAdvPCPOLegacy,
+    'fppo_adv_pcpo_band_legacy': FPPOAdvPCPOBandLegacy,
+    'fppo_adv_band_paper_core': FPPOAdvBandPaperCore,
 }

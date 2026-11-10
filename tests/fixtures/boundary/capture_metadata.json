@@ -1,0 +1,11 @@
+{
+  "python": "3.8.20",
+  "torch": "1.13.1+cu117",
+  "device": "cpu",
+  "note": "Frozen-source characterization, not independent mathematical proof or CARLA reproduction",
+  "sha256": {
+    "rollout.json": "490c3f205e9210974c6853e01d6fa6c4e832aba1f96677fc6b8e67439a9f6fb6",
+    "golden.json": "a4f33d895572cf6c1a201330aa4a7b06d9f548bc4b11cff137a3833d985f8e6b",
+    "provenance.json": "d1aaf77be128996f402e561e97d42f882c0b74f6c0f4f17ff2fbc5f04e3b2b69"
+  }
+}

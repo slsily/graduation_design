@@ -1,0 +1,24 @@
+{
+  "tests_run": 25,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "seconds": 5.387,
+  "old_tree_file_count_before": 41395,
+  "old_tree_file_count_after": 41395,
+  "old_tree_size_mtime_or_membership_changes": [],
+  "original_source_hash_matches": {
+    "baseline_ppo": true,
+    "baseline_fppo": true,
+    "net": true,
+    "base_policy": true,
+    "legacy_ppo": true,
+    "band": true,
+    "pcpo": true,
+    "combined": true,
+    "band_config": true,
+    "pcpo_config": true,
+    "combined_config": true
+  },
+  "scope": "CPU isolated class bodies; no CARLA/package integration or checkpoint I/O"
+}

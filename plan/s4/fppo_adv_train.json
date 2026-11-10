@@ -1,0 +1,40 @@
+{
+  "town": "Town02",
+  "agent": "expert",
+  "policy": "fppo_adv",
+  "mode": "train",
+  "scope": "current Baseline environment + migration smoke",
+  "updates": [
+    {
+      "episode": 2,
+      "rollout_size": 32,
+      "actor_delta_max": 0.00020011048763990402,
+      "finite": true
+    },
+    {
+      "episode": 3,
+      "rollout_size": 32,
+      "actor_delta_max": 0.0,
+      "finite": true
+    }
+  ],
+  "loads": [
+    {
+      "town": "Town02",
+      "episode": 0,
+      "model_path": "D:\\work\\cug\\paper\\FREA\\log/s4_smoke/models/fppo_adv",
+      "name": "fppo_adv"
+    }
+  ],
+  "ok": true,
+  "checkpoints": [
+    {
+      "path": "D:\\work\\cug\\paper\\FREA\\log\\s4_smoke\\models\\fppo_adv\\expert_rule-based_seed0\\Scenario9_Town02\\model.fppo_adv.cbv.0002.torch",
+      "sha256": "7753201aafd9164947541a800920c70f6014728374a5cc0514c795afc0aa77f4"
+    },
+    {
+      "path": "D:\\work\\cug\\paper\\FREA\\log\\s4_smoke\\models\\fppo_adv\\expert_rule-based_seed0\\Scenario9_Town02\\model.fppo_adv.cbv.0003.torch",
+      "sha256": "e8c65fbf8eccbc29efb60af89ad0efb7cd016a6694ca2980132961b087d85617"
+    }
+  ]
+}

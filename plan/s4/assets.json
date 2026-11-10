@@ -1,0 +1,26 @@
+[
+  {
+    "source": "D:\\work\\cug\\paper\\FREA-main\\FREA-main\\frea\\feasibility\\model_ckpt\\min_dis_threshold_0.1_seed0\\Scenario9_Town02\\model.HJR.2000000.torch",
+    "copy": "D:\\work\\cug\\paper\\FREA\\log\\s4_smoke\\assets\\hjr\\min_dis_threshold_0.1_seed0\\Scenario9_Town02\\model.HJR.2000000.torch",
+    "sha256": "d9877d53dc5ace1a36692d929c976a63276b1dd58073dfd949628ba0ac76de62",
+    "copy_sha256": "d9877d53dc5ace1a36692d929c976a63276b1dd58073dfd949628ba0ac76de62"
+  },
+  {
+    "source": "D:\\work\\cug\\paper\\FREA-main\\FREA-main\\frea\\feasibility\\model_ckpt\\min_dis_threshold_0.1_seed0\\Scenario9_Town05\\model.HJR.2000000.torch",
+    "copy": "D:\\work\\cug\\paper\\FREA\\log\\s4_smoke\\assets\\hjr\\min_dis_threshold_0.1_seed0\\Scenario9_Town05\\model.HJR.2000000.torch",
+    "sha256": "cd90f7156bba21d61602edf56482cb1c4029f2ac4d217eb5eb7774265134cc5b",
+    "copy_sha256": "cd90f7156bba21d61602edf56482cb1c4029f2ac4d217eb5eb7774265134cc5b"
+  },
+  {
+    "source": "D:\\work\\cug\\paper\\FREA-main\\FREA-main\\frea\\agent\\model_ckpt\\PlanT_medium\\checkpoints\\PlanT_pretrain.ckpt",
+    "copy": "D:\\work\\cug\\paper\\FREA\\log\\s4_smoke\\assets\\plant\\PlanT_pretrain.ckpt",
+    "sha256": "7d030c38bb0447c2ce83ea2646d79035066062f106cd7d0c24dbfcde7796d609",
+    "copy_sha256": "7d030c38bb0447c2ce83ea2646d79035066062f106cd7d0c24dbfcde7796d609"
+  },
+  {
+    "source": "D:\\work\\cug\\paper\\FREA-main\\FREA-main\\frea\\agent\\model_ckpt\\PlanT_medium\\checkpoints\\bert-medium\\config.json",
+    "copy": "D:\\work\\cug\\paper\\FREA\\log\\s4_smoke\\assets\\plant\\bert-medium\\config.json",
+    "sha256": "72f6d3ca03071e48b789225880c29f24ff12873cf981f94577fb7fa031eb71f8",
+    "copy_sha256": "72f6d3ca03071e48b789225880c29f24ff12873cf981f94577fb7fa031eb71f8"
+  }
+]

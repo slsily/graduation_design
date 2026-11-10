@@ -1,0 +1,27 @@
+{
+  "town": "Town05",
+  "agent": "plant",
+  "policy": "fppo_adv_pcpo_band_legacy",
+  "mode": "eval",
+  "scope": "current Baseline environment + migration smoke",
+  "updates": [],
+  "loads": [
+    {
+      "town": "Town05",
+      "episode": 3,
+      "model_path": "D:\\work\\cug\\paper\\FREA\\log/s4_smoke/models/fppo_adv_pcpo_band_legacy_Town05_plant",
+      "name": "fppo_adv_pcpo_band_legacy"
+    }
+  ],
+  "ok": true,
+  "checkpoints": [
+    {
+      "path": "D:\\work\\cug\\paper\\FREA\\log\\s4_smoke\\models\\fppo_adv_pcpo_band_legacy_Town05_plant\\plant_rule-based_seed0\\Scenario9_Town05\\model.fppo_adv_pcpo_band_legacy.cbv.0002.torch",
+      "sha256": "06620b84be5da3a6887a62abe0137fc7854d37619375303c57a930fcbd1a592b"
+    },
+    {
+      "path": "D:\\work\\cug\\paper\\FREA\\log\\s4_smoke\\models\\fppo_adv_pcpo_band_legacy_Town05_plant\\plant_rule-based_seed0\\Scenario9_Town05\\model.fppo_adv_pcpo_band_legacy.cbv.0003.torch",
+      "sha256": "29d4682adf74f5feb367f4160bcc97ff70dcb1166065c3163723578e58192e30"
+    }
+  ]
+}

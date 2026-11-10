@@ -1,0 +1,24 @@
+{
+  "tests_run": 39,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "baseline_source_or_config_changes": [],
+  "s1_fixture_changes": [],
+  "old_file_count_before": 41395,
+  "old_file_count_after": 41395,
+  "old_metadata_changes": [],
+  "resumed_source_hash_matches": {
+    "baseline_ppo": true,
+    "baseline_fppo": true,
+    "net": true,
+    "base_policy": true,
+    "legacy_ppo": true,
+    "band": true,
+    "pcpo": true,
+    "combined": true,
+    "band_config": true,
+    "pcpo_config": true,
+    "combined_config": true
+  }
+}

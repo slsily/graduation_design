@@ -1,0 +1,46 @@
+pygame 2.3.0 (SDL 2.24.2, Python 3.8.20)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+D:\work\cug\paper\FREA\frea\util\torch_util.py:56: DeprecationWarning: invalid escape sequence \{
+  assert use_cpu or use_gpu, 'device must be either cpu or cuda:\{gpu_id\}'
+D:\work\python\Miniconda\conda\envs\frea\lib\site-packages\skimage\util\dtype.py:27: DeprecationWarning: `np.bool8` is a deprecated alias for `np.bool_`.  (Deprecated NumPy 1.24)
+  np.bool8: (False, True),
+[32;1m>> ----------------------------------------[0m
+[32;1m>> Logging to D:\work\cug\paper\FREA\log/s4_smoke/runtime/fppo_adv\eval\eval_cbv_pretrained_with_expert\expert_fppo_adv_rule-based_seed0[0m
+[32;1m>> ----------------------------------------[0m
+[33;1m>> Evaluation Mode, analyzing result[0m
+[31;1m>> No records.pkl is found from D:\work\cug\paper\FREA\log/s4_smoke/runtime/fppo_adv\eval\eval_cbv_pretrained_with_expert\expert_fppo_adv_rule-based_seed0\Scenario9_Town02\records.pkl.[0m
+[33;1m>> Mode: eval[0m
+[33;1m>> Agent Policy: expert[0m
+[33;1m>> Scenario Policy: fppo_adv[0m
+[33;1m>> Feasibility Policy: HJR[0m
+[32;1m>> ----------------------------------------[0m
+[32;1m>> Parsing scenario route and data[0m
+[32;1m>> Selecting scenario_id: 9[0m
+[32;1m>> Loading 1 data[0m
+[32;1m>> Parsing 1 unfinished data[0m
+[32;1m>> Initializing carla world: Town02[0m
+Traceback (most recent call last):
+  File "D:\work\cug\paper\FREA\scripts\run.py", line 91, in <module>
+    runner.run()
+  File "D:\work\cug\paper\FREA\frea\carla_runner.py", line 438, in run
+    self._init_world(m_i)
+  File "D:\work\cug\paper\FREA\frea\carla_runner.py", line 206, in _init_world
+    self.world.apply_settings(settings)
+RuntimeError: time-out of 15000ms while waiting for the simulator, make sure the simulator is ready and connected to localhost:2010
+expert.yaml D:\work\cug\paper\FREA\log\s4_smoke\configs\fppo_adv_eval.yaml failed!
+Traceback (most recent call last):
+  File "D:\work\cug\paper\FREA\scripts\run.py", line 91, in <module>
+    runner.run()
+  File "D:\work\cug\paper\FREA\frea\carla_runner.py", line 438, in run
+    self._init_world(m_i)
+  File "D:\work\cug\paper\FREA\frea\carla_runner.py", line 206, in _init_world
+    self.world.apply_settings(settings)
+RuntimeError: time-out of 15000ms while waiting for the simulator, make sure the simulator is ready and connected to localhost:2010
+
+Traceback (most recent call last):
+  File "D:\work\cug\paper\FREA\tools\run_s4_smoke.py", line 64, in <module>
+    raise RuntimeError('CLI reported failure: '+str(context['err_list']))
+RuntimeError: CLI reported failure: [['expert.yaml', 'D:\\work\\cug\\paper\\FREA\\log\\s4_smoke\\configs\\fppo_adv_eval.yaml', 'Traceback (most recent call last):\n  File "D:\\work\\cug\\paper\\FREA\\scripts\\run.py", line 91, in <module>\n    runner.run()\n  File "D:\\work\\cug\\paper\\FREA\\frea\\carla_runner.py", line 438, in run\n    self._init_world(m_i)\n  File "D:\\work\\cug\\paper\\FREA\\frea\\carla_runner.py", line 206, in _init_world\n    self.world.apply_settings(settings)\nRuntimeError: time-out of 15000ms while waiting for the simulator, make sure the simulator is ready and connected to localhost:2010\n']]

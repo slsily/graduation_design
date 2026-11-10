@@ -1,0 +1,306 @@
+import torch
+import torch.nn as nn
+from copy import deepcopy
+
+from frea.util.torch_util import CUDA
+from frea.scenario.scenario_policy.rl.ppo import PPO
+
+
+class FPPOAdvBand(PPO):
+    feasibility_min_dis_threshold: float
+    name = 'fppo_adv_band'
+    type = 'onpolicy'
+
+    def __init__(self, config, logger):
+        super(FPPOAdvBand, self).__init__(config, logger)
+
+        # ===== Band 超参（给你一套“更容易降 miss / 降 step / 提 band%”的默认值）=====
+        # eps 建议别太小：0.5 很容易 band% 低、miss 高；先试 0.8
+        self.band_eps = float(config.get("band_eps", 0.8))               # 0.5~1.0 常用
+        self.band_w = float(config.get("band_w", 1.2))                   # 0.8~2.0
+        self.band_far_w = float(config.get("band_far_w", 0.45))          # 0.35~0.7（末期别低于 0.35）
+        self.band_inf_w = float(config.get("band_inf_w", 1.0))           # 0.8~1.5（别太爆，避免躲安全区）
+
+        # 归一化尺度（默认=eps）
+        self.band_far_scale = float(config.get("band_far_scale", self.band_eps))
+        self.band_inf_scale = float(config.get("band_inf_scale", self.band_eps))
+
+        # 新增：进入 band 一次性奖励（让 band_step 更容易下降）
+        self.band_entry_bonus = float(config.get("band_entry_bonus", 0.4))   # 0.2~0.8
+
+        # 新增：待在 band 内持续奖励（让 cbv_band 上升最直接）
+        self.band_stay_bonus = float(config.get("band_stay_bonus", 0.1))     # 0.05~0.2
+
+        # 新增：势能差分 shaping（更稳、更容易让 band_step 降）
+        # 设为 0 可关闭；推荐 0.2~0.8
+        self.band_pot_w = float(config.get("band_pot_w", 0.5))
+
+        # 新增：用于 curriculum 的训练轮数
+        self.max_epochs = int(config.get("max_epochs", 2000))
+        self.band_warmup_ratio = float(config.get("band_warmup_ratio", 0.4))  # 前 40% 更强拉进 band
+
+    def set_feasibility_policy(self, feasibility_policy):
+        self.feability_policy = feasibility_policy
+        self.feasibility_M = self.feability_policy.M
+        self.feasibility_min_dis_threshold = self.feability_policy.min_dis_threshold
+
+    def get_feasibility_advantage_GAE(self, feasibility_V, feasibility_next_V, ego_CBV_dis, ego_CBV_next_dis, undones):
+        advantages = torch.empty_like(feasibility_V)
+        horizon_len = feasibility_V.shape[0]
+        advantage = torch.zeros_like(feasibility_V[0])
+
+        condition = (ego_CBV_next_dis > self.feasibility_min_dis_threshold) & (ego_CBV_dis <= self.feasibility_min_dis_threshold)
+        feasibility_Q = deepcopy(feasibility_next_V)
+        feasibility_Q[condition] = torch.maximum(feasibility_next_V[condition], CUDA(torch.tensor(self.feasibility_M)))
+
+        deltas = feasibility_V - feasibility_Q
+
+        for t in range(horizon_len - 1, -1, -1):
+            advantages[t] = advantage = deltas[t] + undones[t] * self.gamma * self.lambda_gae_adv * advantage
+        return advantages
+
+    def get_feasibility_Vs(self, ego_CBV_obs, ego_CBV_next_obs):
+        assert len(ego_CBV_obs) == len(ego_CBV_next_obs)
+        length = len(ego_CBV_obs)
+        feasibility_all_V = self.feability_policy.get_feasibility_Vs(torch.cat((ego_CBV_obs, ego_CBV_next_obs), dim=0))
+        feasibility_V = feasibility_all_V[:length]
+        feasibility_next_V = feasibility_all_V[length:]
+        return [feasibility_V, feasibility_next_V]
+
+    def get_surrogate_advantages(self, feasibility_advantages, reward_advantages, feasibility_V, feasibility_next_V):
+        safe_condition = torch.where(feasibility_V <= 0.0, 1.0, 0.0)
+        unsafe_condition = torch.where(feasibility_V > 0.0, 1.0, 0.0)
+
+        next_safe_condition = torch.where(feasibility_next_V <= 0.0, 1.0, 0.0)
+        next_unsafe_condition = torch.where(feasibility_next_V > 0.0, 1.0, 0.0)
+
+        advantages = unsafe_condition * feasibility_advantages + \
+                     safe_condition * (next_safe_condition * reward_advantages + next_unsafe_condition * feasibility_advantages)
+
+        del safe_condition, unsafe_condition, next_safe_condition, next_unsafe_condition
+        return advantages
+
+    def _safe_mask_mean(self, x: torch.Tensor, mask: torch.Tensor):
+        if mask.any():
+            return x[mask].mean()
+        return torch.zeros((), device=x.device, dtype=x.dtype)
+
+    def _band_phi(self, vh: torch.Tensor):
+        """
+        Potential function for band [-eps, 0]:
+        dist_to_band = ReLU(vh) + ReLU(-eps - vh)
+        phi = -dist/eps  (<=0)
+        """
+        eps = float(self.band_eps)
+        dist = torch.relu(vh) + torch.relu(-eps - vh)
+        return -(dist / max(eps, 1e-6))
+
+    def _compute_boundary_band_shaping(self, vh_next: torch.Tensor):
+        """
+        改进点：
+        - in-band: 线性贴边奖励（越接近 0^- 越大）
+        - too-safe/infeasible: 改为二次惩罚，clip 更合理（梯度更清晰）
+        """
+        vh = vh_next.view(-1)
+        eps = float(self.band_eps)
+        far_scale = float(self.band_far_scale) if self.band_far_scale is not None else eps
+        inf_scale = float(self.band_inf_scale) if self.band_inf_scale is not None else eps
+
+        # in-band: vh in [-eps, 0]
+        in_band = (vh <= 0.0) & (vh >= -eps)
+        band_reward = torch.zeros_like(vh)
+        band_reward[in_band] = (1.0 + vh[in_band] / eps).clamp(0.0, 1.0)  # -eps->0, 0->1
+
+        # too-safe: vh < -eps (二次惩罚，clip 到 3 倍尺度)
+        too_safe = vh < -eps
+        far_pen = torch.zeros_like(vh)
+        d = (-eps - vh[too_safe]) / max(far_scale, 1e-6)
+        far_pen[too_safe] = -(torch.clamp(d, 0.0, 3.0) ** 2)
+
+        # infeasible: vh > 0 (二次惩罚，clip 到 2 倍尺度)
+        infeasible = vh > 0.0
+        inf_pen = torch.zeros_like(vh)
+        x = (vh[infeasible] / max(inf_scale, 1e-6))
+        inf_pen[infeasible] = -(torch.clamp(x, 0.0, 2.0) ** 2)
+
+        shaping = self.band_w * band_reward + self.band_far_w * far_pen + self.band_inf_w * inf_pen
+
+        # masked means（避免被大量 0 稀释）
+        m_band = self._safe_mask_mean(band_reward, in_band)
+        m_far = self._safe_mask_mean(far_pen, too_safe)
+        m_inf = self._safe_mask_mean(inf_pen, infeasible)
+
+        return shaping.view_as(vh_next), m_band, m_far, m_inf
+
+    def train(self, buffer, writer, e_i):
+        with torch.no_grad():
+            # learning rate decay
+            self.lr_decay(e_i)
+
+            # ===== curriculum：前期更强拉进 band，后期也别把 far_w 降太低 =====
+            max_epochs = max(int(self.max_epochs), 1)
+            progress = float(e_i) / float(max_epochs)
+            progress = max(0.0, min(1.0, progress))
+            warm = float(self.band_warmup_ratio)
+
+            if progress < warm:
+                t = progress / max(1e-6, warm)
+                t = max(0.0, min(1.0, t))
+
+                self.band_eps = 1.0
+                self.band_far_w = 0.8
+                self.band_inf_w = 0.5
+                self.band_w = 1.2 * (1.0 - t) + 1.5 * t
+                self.band_entry_bonus = 0.8
+                self.band_stay_bonus = 0.08
+                self.band_pot_w = 0.8
+            else:
+                t = (progress - warm) / max(1e-6, (1.0 - warm))
+                t = max(0.0, min(1.0, t))
+
+                self.band_eps = 1.0 * (1.0 - t) + 0.8 * t
+                self.band_far_w = 0.8 * (1.0 - t) + 0.45 * t
+                self.band_inf_w = 0.5 * (1.0 - t) + 1.1 * t
+                self.band_w = 1.2
+                self.band_entry_bonus = 0.8 * (1.0 - t) + 0.3 * t
+                self.band_stay_bonus = 0.08
+                self.band_pot_w = 0.8 * (1.0 - t) + 0.4 * t
+
+            self.band_far_scale = 0.5 * float(self.band_eps)
+            self.band_inf_scale = float(self.band_eps)
+
+            batch = buffer.get()
+
+            states = CUDA(torch.FloatTensor(batch['obs']))
+            next_states = CUDA(torch.FloatTensor(batch['next_obs']))
+            actions = CUDA(torch.FloatTensor(batch['actions']))
+            log_probs = CUDA(torch.FloatTensor(batch['log_probs']))
+            rewards = CUDA(torch.FloatTensor(batch['rewards']))
+            undones = CUDA(torch.FloatTensor(1 - batch['dones']))
+            unterminated = CUDA(torch.FloatTensor(1 - batch['terminated']))
+            buffer_size = states.shape[0]
+
+            # feasibility
+            ego_CBV_obs = CUDA(torch.FloatTensor(batch['ego_CBV_obs']))
+            ego_CBV_next_obs = CUDA(torch.FloatTensor(batch['ego_CBV_next_obs']))
+            ego_CBV_dis = CUDA(torch.FloatTensor(batch['ego_CBV_dis']))
+            ego_CBV_next_dis = CUDA(torch.FloatTensor(batch['ego_CBV_next_dis']))
+
+            feasibility_V, feasibility_next_V = self.get_feasibility_Vs(ego_CBV_obs, ego_CBV_next_obs)
+
+            vh_prev = feasibility_V.view(-1)
+            vh_next = feasibility_next_V.view(-1)
+            eps = float(self.band_eps)
+
+            # ===== band 分布日志：定位 miss 是 “太保守” 还是 “越界” =====
+            rate_in_band = ((vh_next >= -eps) & (vh_next <= 0.0)).float().mean()
+            rate_too_safe = (vh_next < -eps).float().mean()
+            rate_infeasible = (vh_next > 0.0).float().mean()
+
+            writer.add_scalar("band/rate_in_band", rate_in_band.item(), e_i)
+            writer.add_scalar("band/rate_too_safe", rate_too_safe.item(), e_i)
+            writer.add_scalar("band/rate_infeasible", rate_infeasible.item(), e_i)
+            writer.add_scalar("unsafe ratio", rate_infeasible.item(), e_i)
+
+            # ===== 1) 状态 shaping（band reward / far / inf）=====
+            band_shaping, m_band, m_far, m_inf = self._compute_boundary_band_shaping(feasibility_next_V)
+
+            # ===== 2) entry bonus：更快进入 band（降 band_step）=====
+            entered = (vh_prev < -eps) & (vh_next >= -eps) & (vh_next <= 0.0)
+            entry_bonus = entered.to(vh_next.dtype) * float(self.band_entry_bonus)
+
+            # ===== 3) stay bonus：待在 band 内（提 cbv_band，降 miss）=====
+            in_band = ((vh_next >= -eps) & (vh_next <= 0.0)).to(vh_next.dtype)
+            stay_bonus = in_band * float(self.band_stay_bonus)
+
+            # ===== 4) potential-based shaping：每一步都倾向“靠近 band”（更稳，降 band_step）=====
+            pot_shaping = 0.0
+            if float(self.band_pot_w) > 0.0:
+                phi_prev = self._band_phi(vh_prev)
+                phi_next = self._band_phi(vh_next)
+                pot_shaping = float(self.band_pot_w) * (self.gamma * phi_next - phi_prev)
+
+            # 合并到 env rewards（保持 shape）
+            rewards = rewards + band_shaping + entry_bonus.view_as(feasibility_next_V) + stay_bonus.view_as(feasibility_next_V)
+            if isinstance(pot_shaping, torch.Tensor):
+                rewards = rewards + pot_shaping.view_as(feasibility_next_V)
+
+            # ===== logging =====
+            writer.add_scalar("band/eps", float(self.band_eps), e_i)
+            writer.add_scalar("band/w", float(self.band_w), e_i)
+            writer.add_scalar("band/far_w", float(self.band_far_w), e_i)
+            writer.add_scalar("band/inf_w", float(self.band_inf_w), e_i)
+            writer.add_scalar("band/shaping_mean", float(band_shaping.mean().item()), e_i)
+            writer.add_scalar("band/in_band_reward_mean", float(m_band.item()), e_i)
+            writer.add_scalar("band/far_pen_mean_masked", float(m_far.item()), e_i)
+            writer.add_scalar("band/inf_pen_mean_masked", float(m_inf.item()), e_i)
+            writer.add_scalar("band/entry_rate", float(entered.float().mean().item()), e_i)
+            writer.add_scalar("band/stay_rate", float(in_band.float().mean().item()), e_i)
+            writer.add_scalar("band/entry_bonus", float(self.band_entry_bonus), e_i)
+            writer.add_scalar("band/stay_bonus", float(self.band_stay_bonus), e_i)
+            writer.add_scalar("band/pot_w", float(self.band_pot_w), e_i)
+            if isinstance(pot_shaping, torch.Tensor):
+                writer.add_scalar("band/pot_shaping_mean", float(pot_shaping.mean().item()), e_i)
+
+            # ===== reward advantage =====
+            values = self.value(states)
+            next_values = self.value(next_states)
+            reward_advantages = self.get_advantages_GAE(rewards, undones, values, next_values, unterminated)
+            reward_sums = reward_advantages + values
+
+            del rewards, values, next_values, unterminated, ego_CBV_obs, ego_CBV_next_obs
+
+            # ===== feasibility advantage =====
+            feasibility_advantages = self.get_feasibility_advantage_GAE(
+                feasibility_V, feasibility_next_V, ego_CBV_dis, ego_CBV_next_dis, undones
+            )
+
+            # normalize
+            reward_advantages = (reward_advantages - reward_advantages.mean()) / (reward_advantages.std(dim=0) + 1e-5)
+            feasibility_advantages = (feasibility_advantages - feasibility_advantages.mean()) / (feasibility_advantages.std(dim=0) + 1e-5)
+
+            advantages = self.get_surrogate_advantages(
+                feasibility_advantages, reward_advantages, feasibility_V, feasibility_next_V
+            )
+
+            del feasibility_V, feasibility_next_V, feasibility_advantages, reward_advantages, undones, ego_CBV_dis, ego_CBV_next_dis
+
+        # ===== PPO updates =====
+        update_times = int(buffer_size * self.train_repeat_times / self.batch_size)
+        assert update_times >= 1
+
+        for _ in range(update_times):
+            indices = torch.randint(buffer_size, size=(self.batch_size,), requires_grad=False)
+            state = states[indices]
+            action = actions[indices]
+            log_prob = log_probs[indices]
+            advantage = advantages[indices]
+            reward_sum = reward_sums[indices]
+
+            # update value
+            value = self.value(state)
+            value_loss = self.value_criterion(value, reward_sum)
+            writer.add_scalar("value loss", value_loss, e_i)
+            self.value_optim.zero_grad()
+            value_loss.backward()
+            nn.utils.clip_grad_norm_(self.value.parameters(), 0.5)
+            self.value_optim.step()
+
+            # update policy
+            new_log_prob, entropy = self.policy.get_logprob_entropy(state, action)
+
+            ratio = (new_log_prob - log_prob.detach()).exp()
+            L1 = advantage * ratio
+            L2 = advantage * torch.clamp(ratio, 1.0 - self.clip_epsilon, 1.0 + self.clip_epsilon)
+            surrogate = torch.min(L1, L2).mean()
+
+            actor_loss = -(surrogate + entropy.mean() * self.lambda_entropy)
+            writer.add_scalar("actor entropy", entropy.mean(), e_i)
+            writer.add_scalar("actor loss", actor_loss, e_i)
+
+            self.policy_optim.zero_grad()
+            actor_loss.backward()
+            nn.utils.clip_grad_norm_(self.policy.parameters(), 0.5)
+            self.policy_optim.step()
+
+        buffer.reset_buffer()

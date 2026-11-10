@@ -1,0 +1,11 @@
+[
+  {
+    "policy": "fppo_adv",
+    "mode": "eval",
+    "extra": [],
+    "server_pid": 16152,
+    "returncode": 0,
+    "artifact": "D:\\work\\cug\\paper\\FREA\\plan\\s4\\fppo_adv_eval.json",
+    "ok": true
+  }
+]

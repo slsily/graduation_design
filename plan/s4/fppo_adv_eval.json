@@ -1,0 +1,27 @@
+{
+  "town": "Town02",
+  "agent": "expert",
+  "policy": "fppo_adv",
+  "mode": "eval",
+  "scope": "current Baseline environment + migration smoke",
+  "updates": [],
+  "loads": [
+    {
+      "town": "Town02",
+      "episode": 3,
+      "model_path": "D:\\work\\cug\\paper\\FREA\\log/s4_smoke/models/fppo_adv",
+      "name": "fppo_adv"
+    }
+  ],
+  "ok": true,
+  "checkpoints": [
+    {
+      "path": "D:\\work\\cug\\paper\\FREA\\log\\s4_smoke\\models\\fppo_adv\\expert_rule-based_seed0\\Scenario9_Town02\\model.fppo_adv.cbv.0002.torch",
+      "sha256": "7753201aafd9164947541a800920c70f6014728374a5cc0514c795afc0aa77f4"
+    },
+    {
+      "path": "D:\\work\\cug\\paper\\FREA\\log\\s4_smoke\\models\\fppo_adv\\expert_rule-based_seed0\\Scenario9_Town02\\model.fppo_adv.cbv.0003.torch",
+      "sha256": "e8c65fbf8eccbc29efb60af89ad0efb7cd016a6694ca2980132961b087d85617"
+    }
+  ]
+}

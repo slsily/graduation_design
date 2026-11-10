@@ -1,0 +1,3 @@
+# Frozen fixture hashes cover the original bytes, including line endings.
+/tests/fixtures/boundary/*.json -text
+/tests/fixtures/boundary/sources/*.txt -text

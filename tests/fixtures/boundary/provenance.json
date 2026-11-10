@@ -1,0 +1,60 @@
+{
+  "old_root": "D:\\work\\cug\\paper\\FREA-main\\FREA-main",
+  "sources": {
+    "baseline_ppo": {
+      "path": "D:\\work\\cug\\paper\\FREA\\frea\\scenario\\scenario_policy\\rl\\ppo.py",
+      "snapshot": "sources/baseline_ppo.txt",
+      "sha256": "e71fe37d226b9ff7630004d10790c3b033f254ecdaa8985e16dd995d70e8a132"
+    },
+    "baseline_fppo": {
+      "path": "D:\\work\\cug\\paper\\FREA\\frea\\scenario\\scenario_policy\\rl\\fppo_adv.py",
+      "snapshot": "sources/baseline_fppo.txt",
+      "sha256": "fa19e5b3798ccc8fd73829650d9febf0ce27580e2de4faed054fb765769ccc3d"
+    },
+    "net": {
+      "path": "D:\\work\\cug\\paper\\FREA\\frea\\gym_carla\\net.py",
+      "snapshot": "sources/net.txt",
+      "sha256": "bb7b87b699a6f0ac6b274abe163c8e505cdf612ce077cb0df9d05039cfb92aef"
+    },
+    "base_policy": {
+      "path": "D:\\work\\cug\\paper\\FREA\\frea\\scenario\\scenario_policy\\base_policy.py",
+      "snapshot": "sources/base_policy.txt",
+      "sha256": "fc0907dd13148573c394024490ddf7ba5d1d565f4bc1ed01544358c0e55ea6fa"
+    },
+    "legacy_ppo": {
+      "path": "D:\\work\\cug\\paper\\FREA-main\\FREA-main\\frea\\scenario\\scenario_policy\\rl\\ppo.py",
+      "snapshot": "sources/legacy_ppo.txt",
+      "sha256": "160bbb3e278af5436fdbf47a021c62da6da299993333c40eb52b72dabbab3d26"
+    },
+    "band": {
+      "path": "D:\\work\\cug\\paper\\FREA-main\\FREA-main\\frea\\scenario\\scenario_policy\\rl\\fppo_adv_band.py",
+      "snapshot": "sources/band.txt",
+      "sha256": "d284eb7cf9a5ce064b31621960b7b99b64db03ef3634d60883a3b2ec32f1d258"
+    },
+    "pcpo": {
+      "path": "D:\\work\\cug\\paper\\FREA-main\\FREA-main\\frea\\scenario\\scenario_policy\\rl\\fppo_adv_pcpo.py",
+      "snapshot": "sources/pcpo.txt",
+      "sha256": "c2da63a3d754a5d9b39ed701ece56132ed907dc930f7bd91f2f5f60819788eb7"
+    },
+    "combined": {
+      "path": "D:\\work\\cug\\paper\\FREA-main\\FREA-main\\frea\\scenario\\scenario_policy\\rl\\fppo_adv_pcpo_band.py",
+      "snapshot": "sources/combined.txt",
+      "sha256": "e019121fc20791603f40e6cef2527d42847373ef2098374b05b0c8c607ffc1ed"
+    },
+    "band_config": {
+      "path": "D:\\work\\cug\\paper\\FREA-main\\FREA-main\\frea\\scenario\\config\\fppo_adv_train_band.yaml",
+      "snapshot": "sources/band_config.txt",
+      "sha256": "eeadb9c64732ddc80c6d208317677f273d50160a930a062ca67f0dc1d8a6961b"
+    },
+    "pcpo_config": {
+      "path": "D:\\work\\cug\\paper\\FREA-main\\FREA-main\\frea\\scenario\\config\\fppo_adv_train_pcpo.yaml",
+      "snapshot": "sources/pcpo_config.txt",
+      "sha256": "19dee2a5aa694be4131419241fc61529fb77b12ba252ab5f6aeb98c92f2b29f4"
+    },
+    "combined_config": {
+      "path": "D:\\work\\cug\\paper\\FREA-main\\FREA-main\\frea\\scenario\\config\\fppo_adv_train_pcpo_band.yaml",
+      "snapshot": "sources/combined_config.txt",
+      "sha256": "5a44944de956be9406ed21c4254ce7cd29588c113817130ba7a3c609172065c6"
+    }
+  }
+}
