@@ -32,6 +32,31 @@ python -B -m scripts.run --mode eval --eval_obj cbv --eval_mode analysis --agent
 
 两条命令按需分别执行。评价前先检查权重，默认配置会处理 Town02 和 Town05。若评价使用与训练不同的 Ego，`--agent_cfg` 选择评价车辆，`--pretrain_ego` 指定训练 CBV 时使用的 Ego。使用 PlanT 时还需准备其模型资产。
 
+## CBV 评价指标
+
+`--mode eval --eval_mode analysis` 在各地图的 `results.pkl` 中附加两个百分比。设 `F` 为有效的（场景、记录帧、受控 CBV）集合，两项均使用 `|F|` 为分母。
+
+- `CbvBand = 100 × count(−eval_band_eps ≤ Vh ≤ 0) / |F|`。带宽来自评价 YAML 的 `eval_band_eps`，省略时为 0.5。训练参数 `band_eps` 和课程不参与该计算。
+- `CbvInfea = 100 × count(Vh > 0) / |F|`。同一帧有多辆受控 CBV 时，每辆贡献一个样本。短轨迹照常纳入，车辆再次受控时计入对应帧。未记录或未受控的间隔不补帧。
+
+有 `is_cbv_selected_stage` 字典时以其真值项为准，空字典表示该帧没有受控 CBV。否则按该帧的 `CBVs_id` 回退，这是旧版 v2.1 的代码口径。若有 `cbv_selected_step`，沿用旧 v2.1 每个场景按车辆应用最后记录的选中步，过滤更早帧。当前记录默认没有这些专用阶段字段，因此使用逐帧 `CBVs_id`，无需修改环境记录。
+
+有限的 `ego_vh` 优先。当前日志通常只有 `ego_CBV_obs`，其 3×6 行序为 Ego、目标 CBV、零填充，每行依次为相对 x、y、框长宽、相对 yaw、纵向速度。使用该地图在评价中已经加载并切为 `eval` 的 HJR，在模型设备上关闭梯度批量推理。推理使用 `--feasibility_cfg`、`--seed` 及 HJR 配置的距离阈值确定权重。没有加载权重时不会调用随机初始化的 HJR。无法获得有限 Vh 的候选项计入 `cbv_missing_vh_frames`。无有效帧时，两项为 Python `None`，显示为 `N/A`。
+
+跨策略比较时，每个地图应使用相同的 HJR 配置、Seed 和 checkpoint 文件，并统一 `eval_band_eps`。各地图按其对应冻结 HJR 单独计分。计分器信任记录中已有的有限 Vh，因此外部记录需核对其 HJR 来源。历史结果可用原 `records.pkl`、对应权重和 `get_cbv_rates` 独立重算至新输出位置。
+
+```python
+{
+    'CbvBand': 2.247191011235955,
+    'CbvInfea': 0.5617977528089888,
+    'eval_band_eps': 0.5,
+    'cbv_valid_frames': 178,
+    'cbv_missing_vh_frames': 0,
+}
+```
+
+以上五项附在原有 AV 计分字段之后，两个率已经是百分数。该示例来自 Town02/Expert 的 legacy PCPO 冒烟记录回放。
+
 ## 权重、续训和结果核对
 
 - 训练沿用自动续训。加载到权重时恢复 Actor、Critic 和两个优化器，从下一轮继续。要从头训练，为该次运行选择空的 `model_path`，并让对应的评价配置指向同一个目录。`--output_dir` 控制日志目录。

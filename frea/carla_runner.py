@@ -34,6 +34,7 @@ from frea.scenario.scenario_data_loader import ScenarioDataLoader
 from frea.scenario.tools.scenario_utils import scenario_parse
 
 from frea.util.logger import Logger, setup_logger_kwargs
+from frea.util.cbv_metrics import get_cbv_rates
 from frea.util.metric_util import get_route_scores
 
 
@@ -379,6 +380,10 @@ class CarlaRunner:
                 score_function = get_route_scores
                 all_running_results = self.logger.add_eval_results(map_name=self.current_map, records=self.env.running_results)  # running results is growing as the evaluation goes
                 all_scores = score_function(all_running_results)  # the current statistical scores from the start to the current evaluation scenario
+                all_scores.update(get_cbv_rates(
+                    all_running_results, self.feasibility_policy,
+                    eval_band_eps=self.scenario_config.get('eval_band_eps', 0.5),
+                ))
                 self.logger.add_eval_results(map_name=self.current_map, scores=all_scores)
                 self.logger.print_eval_results(map_name=self.current_map)  # the finial eval results represent the statistical score during the whole process of evaluation
                 if len(self.env.running_results) % self.save_freq == 0 or len(data_loader) == 0:
