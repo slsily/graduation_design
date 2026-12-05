@@ -9,12 +9,12 @@ from unittest.mock import patch
 import numpy as np
 import torch
 import yaml
-from s1_support import ROOT, FIX, Writer, HJRStub, fixture, make_policy, run_reference, assert_nested
+from s1_support import ROOT, FIX, Writer, HJRStub, fixture, make_policy
 from frea.scenario import SCENARIO_POLICY_LIST
 from frea.scenario.scenario_policy.rl.fppo_adv import FPPOAdv
 from frea.scenario.scenario_policy.rl.ppo import PPO
 
-NAMES={'band':'band_legacy','pcpo':'pcpo_legacy','combined':'pcpo_band_legacy','paper':'band_paper_core'}
+NAMES={'paper':'band_paper_core','proxy':'pcpo_proxy','proxy_band':'pcpo_band_proxy'}
 
 
 def build(kind, disabled=False, mode='train', model_path=None):
@@ -120,28 +120,19 @@ class S3Integration(unittest.TestCase):
             p.set_mode('eval'); self.assertFalse(p.policy.training)
             p.set_mode('train'); self.assertTrue(p.policy.training)
 
-    def test_full_legacy_update_matches_historical_golden(self):
-        for kind in ('band','pcpo','combined'):
-            p,_=build(kind)
-            with patch('s1_support.make_policy',return_value=p):
-                actual=run_reference(kind)
-            expected=json.loads((FIX/'golden.json').read_text())[kind]
-            # Effective config lives in a local dictionary; old self-field/log layouts are not APIs.
-            keys=[k for k in expected if k not in ('effective_band','scalars')]
-            assert_nested(self,{k:actual[k] for k in keys},{k:expected[k] for k in keys})
-            for key in ('actor loss','value loss','actor entropy','unsafe ratio'):
-                np.testing.assert_allclose(actual['scalars'][key],expected['scalars'][key],atol=1e-6,rtol=1e-5)
+    def test_retired_modes_cannot_be_enabled_by_custom_config(self):
+        p, config = build('paper')
+        for overrides in ({'pcpo_mode': 'legacy'},
+                          {'band_mode': 'legacy_edge_quadratic'},
+                          {'band_schedule': 'legacy_band'},
+                          {'band_entry_enabled': True}):
+            with self.subTest(overrides=overrides), self.assertRaises(ValueError):
+                type(p)(dict(config, **overrides), Writer())
 
-    def test_all_intermediates_gradients_parameters_and_adam_state_match(self):
-        for episode in (1,799,800,1400):
-            for kind in ('band','pcpo','combined'):
-                with self.subTest(kind=kind,episode=episode):
-                    p,cfg=build(kind); saved=copy.deepcopy(cfg); internal=copy.deepcopy(p.boundary_config)
-                    equal_tree(self,capture(p,episode,repeats=2),capture(make_policy(kind),episode,repeats=2))
-                    self.assertEqual(cfg,saved); self.assertEqual(p.boundary_config,internal)
+
 
     def test_disabled_mechanisms_match_actual_baseline(self):
-        p,_=build('combined',disabled=True)
+        p,_=build('paper',disabled=True)
         baseline=make_policy(current=True)
         equal_tree(self,capture(p,repeats=2),capture(baseline,repeats=2))
 
@@ -188,11 +179,11 @@ class S3Integration(unittest.TestCase):
             self.assertEqual(hjr.scale.item(),1.)
 
     def test_mismatched_config_policy_name_is_rejected(self):
-        p,cfg=build('band'); cfg['policy_type']='fppo_adv'
+        p,cfg=build('paper'); cfg['policy_type']='fppo_adv'
         with self.assertRaises(ValueError): type(p)(cfg,Writer())
 
     def test_actual_import_baseline_action_matches_frozen(self):
-        p,cfg=build('combined',disabled=True); cfg['policy_type']='fppo_adv'
+        p,cfg=build('paper',disabled=True); cfg['policy_type']='fppo_adv'
         baseline=FPPOAdv(cfg,Writer()); baseline.policy.load_state_dict(p.policy.state_dict())
         x=torch.tensor(fixture()['obs'])
         torch.testing.assert_close(baseline.policy(x),make_policy().policy(x))

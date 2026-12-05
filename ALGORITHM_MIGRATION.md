@@ -1,6 +1,6 @@
 # 算法迁移与使用说明
 
-本次交付为三个历史策略的算法迁移，以及论文 Band 式 (4)(5) 的核心实现。五种策略均沿用当前 FREA Baseline 的环境奖励。使用 legacy 的实验应标记为“当前 Baseline 环境 + legacy 策略”。
+当前提供 FREA Baseline、论文 Band 核心版、PCPO 可行性代理版和 Band+PCPO 可行性代理版。三个 legacy 策略及其运行配置已移除。历史实验报告和冻结参考仅供审计。
 
 ## 策略与配置
 
@@ -9,23 +9,22 @@
 | 策略 | 训练 YAML | 评价 YAML | 算法定位 |
 |---|---|---|---|
 | Baseline | `fppo_adv_train.yaml` | `fppo_adv_eval.yaml` | 原 FPPOAdv |
-| legacy Band | `fppo_adv_band_legacy_train.yaml` | `fppo_adv_band_legacy_eval.yaml` | 旧版边界奖励、辅助奖励及 Band-only 课程 |
-| legacy PCPO | `fppo_adv_pcpo_legacy_train.yaml` | `fppo_adv_pcpo_legacy_eval.yaml` | 旧版距离约束、障碍项、内在奖励和采样 KL |
-| legacy Band+PCPO | `fppo_adv_pcpo_band_legacy_train.yaml` | `fppo_adv_pcpo_band_legacy_eval.yaml` | 旧版 PCPO 与 Band，使用组合版课程 |
 | paper Band core | `fppo_adv_band_paper_core_train.yaml` | `fppo_adv_band_paper_core_eval.yaml` | 论文中心三角奖励与带外线性惩罚，固定带宽 |
+| PCPO proxy | `fppo_adv_pcpo_proxy_train.yaml` | `fppo_adv_pcpo_proxy_eval.yaml` | 基于冻结 HJR 和车身净距的可行性代理 |
+| Band+PCPO proxy | `fppo_adv_pcpo_band_proxy_train.yaml` | `fppo_adv_pcpo_band_proxy_eval.yaml` | Paper Band core 与 PCPO proxy 组合 |
 
-四个新增策略通过 [策略注册表](frea/scenario/__init__.py) 接入 [共享训练流程](frea/scenario/scenario_policy/rl/fppo_boundary.py)，独立的 [目标函数与课程计算](frea/scenario/scenario_policy/rl/boundary_objectives.py) 供训练和测试复用。每个策略使用独立的 `model_path`。课程端点以 YAML 的 `*_warm` 和 `*_late` 为准，计算结果写入 TensorBoard 的 `band/effective_*`。配置仅列出该策略所需的目标参数，启用另一种目标时应选用对应配置。
+三个扩展策略通过 [策略注册表](frea/scenario/__init__.py) 接入 [共享训练流程](frea/scenario/scenario_policy/rl/fppo_boundary.py)，每个策略使用独立的 `model_path`。PPO 和 FPPO-RS 仍保留原有配置。
 
 Band 奖励先加入环境奖励，再计算 GAE 和 Critic target。FPPOAdv 仅在 safe-to-safe 转移选用当步奖励优势，其余三类选用可行性优势。Band 奖励仍可经 GAE 和批次标准化间接改变其他样本的 Actor 更新。
 
-历史 PCPO 的约束使用车辆距离代理，当前不可行时使用常数 `-0.1`。负号障碍项经过 `detach`，对 Actor 梯度为零。内在奖励和 `old‖new` 采样 KL 仍影响更新。论文使用几何裕量与 `new‖old` KL，完整论文 PCPO 未实现。[PCPO 分析](plan/pcpo_analysis.md)
+PCPO proxy 为实验性可行性代理实现；完整论文式 (6) 的 LFR 几何距离尚未集成。历史 PCPO 差异见 [PCPO 分析](plan/pcpo_analysis.md)。
 
 ## 训练与评价
 
-在项目根目录使用已有的 FREA 运行环境，先启动 CARLA，并为配置覆盖的地图准备路线和同 Seed、同阈值的 HJR 权重。示例使用 Expert、Seed 0、默认 rule-based CBV 筛选和本地 CARLA 的 RPC/TM 端口 2000/8000。五种策略共用以下命令，切换时将 `$policy` 设置为表中配置文件去掉 `_train.yaml` 或 `_eval.yaml` 的前缀。
+在项目根目录使用已有的 FREA 运行环境，先启动 CARLA，并为配置覆盖的地图准备路线和同 Seed、同阈值的 HJR 权重。示例使用 Expert、Seed 0、默认 rule-based CBV 筛选和本地 CARLA 的 RPC/TM 端口 2000/8000。上述四种策略共用以下命令，切换时将 `$policy` 设置为表中配置文件去掉 `_train.yaml` 或 `_eval.yaml` 的前缀。
 
 ```powershell
-$policy = 'fppo_adv_band_legacy'
+$policy = 'fppo_adv_band_paper_core'
 python -B -m scripts.run --mode train_scenario --agent_cfg expert.yaml --scenario_cfg "${policy}_train.yaml" --feasibility_cfg HJR.yaml --seed 0 --port 2000 --tm_port 8000
 python -B -m scripts.run --mode eval --eval_obj cbv --eval_mode analysis --agent_cfg expert.yaml --pretrain_ego expert --scenario_cfg "${policy}_eval.yaml" --feasibility_cfg HJR.yaml --seed 0 --port 2000 --tm_port 8000
 ```
@@ -65,3 +64,14 @@ python -B -m scripts.run --mode eval --eval_obj cbv --eval_mode analysis --agent
 - 正式比较时记录策略、配置、Seed、地图、训练与评价 AV、HJR 和 CBV 权重来源。冒烟权重只有 3 轮训练，留作运行证据。S4 有两次 CARLA 初始化超时，换独立服务后成功，连续重载和长程稳定性仍待验证。
 
 收尾测试、历史运行证据和工具位置见 [迁移完成报告](MIGRATION_CLOSEOUT.md) 与 [归档索引](plan/README.md)。
+
+## PCPO 可行性裕量代理
+
+fppo_adv_pcpo_proxy 和 fppo_adv_pcpo_band_proxy 是独立实验策略。前者只增加 PCPO 代理，后者复用式 (4)(5) 的 Paper Band Core。两者通过冻结 HJR 和车身包围盒净距构造无量纲裕量，包含延拓对数障碍、已观测段成本梯度和正向 KL。论文式 (6) 的 LFR 几何距离仍属于独立对照。参数定义、数据前置条件和跨平台复验入口见 [PCPO 验证说明](tools/pcpo_validation/README.md)。
+
+使用 Expert 训练和评价组合策略的命令如下。仅运行 PCPO 时，将两个配置文件名中的 pcpo_band_proxy 改为 pcpo_proxy。
+
+    python -m scripts.run --mode train_scenario --agent_cfg expert.yaml --scenario_cfg fppo_adv_pcpo_band_proxy_train.yaml --feasibility_cfg HJR.yaml --seed 0
+    python -m scripts.run --mode eval --agent_cfg expert.yaml --scenario_cfg fppo_adv_pcpo_band_proxy_eval.yaml --feasibility_cfg HJR.yaml --pretrain_ego expert --seed 0
+
+正式评价前，核对日志实际加载了本策略、地图和 Seed 对应的权重。两个代理策略有各自的模型目录，并沿用 PPO 的 checkpoint 格式与续训规则。上述训练配置使用项目原有的正式训练轮数。限定运行可使用 PCPO 验证说明中的冒烟命令。

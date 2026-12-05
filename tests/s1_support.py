@@ -51,7 +51,14 @@ sys.addaudithook(protect_old)
 
 def source(key, current=False):
     entry = PROVENANCE['sources'][key]
-    path = Path(entry['path']) if current else FIX / entry['snapshot']
+    current_paths = {
+        'net': 'frea/gym_carla/net.py',
+        'base_policy': 'frea/scenario/scenario_policy/base_policy.py',
+        'baseline_ppo': 'frea/scenario/scenario_policy/rl/ppo.py',
+        'baseline_fppo': 'frea/scenario/scenario_policy/rl/fppo_adv.py',
+    }
+    # Preserve historical provenance; resolve live sources from this checkout.
+    path = ROOT / current_paths[key] if current else FIX / entry['snapshot']
     data = path.read_bytes()
     if not current and hashlib.sha256(data).hexdigest() != entry['sha256']:
         raise AssertionError('reference snapshot changed: ' + key)

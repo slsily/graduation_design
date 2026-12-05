@@ -140,7 +140,7 @@ python train_feasibility.py
 
 ### :fire: Train adversarial policy of CBV
 
-For Baseline, legacy Band/PCPO/Band+PCPO, and paper Band core, see the [migration and usage guide](ALGORITHM_MIGRATION.md).
+For Baseline, paper Band core, PCPO proxy, and Band+PCPO proxy, see the [migration and usage guide](ALGORITHM_MIGRATION.md).
 
 #### Train FREA (need well-trained LFR)
 

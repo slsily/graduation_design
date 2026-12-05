@@ -567,8 +567,12 @@ def get_min_distance_across_bboxes(veh1, veh2):
     # min distance
     box_collider_veh1 = colliders.Box(box2origin_veh1, size_veh1)
     box_collider_veh2 = colliders.Box(box2origin_veh2, size_veh2)
+    # GJK's default far-distance clipping returns float64 MAX_FLOAT, a sentinel
+    # that overflows to inf in the float32 rollout buffer. Request the real gap.
     dist, closest_point_box, closest_point_box2, _ = gjk.gjk(
-        box_collider_veh1, box_collider_veh2)
+        box_collider_veh1, box_collider_veh2, max_distance_squared=np.inf)
+    if not np.isfinite(dist) or dist < 0 or dist > np.finfo(np.float32).max:
+        raise ValueError('Invalid bounding-box distance for float32 rollout: ' + str(dist))
     return dist
 
 

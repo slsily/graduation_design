@@ -181,3 +181,11 @@ frea/scenario/scenario_data/model_ckpt/**
 # Local S4 smoke outputs, copied model assets and simulator files
 /log/s4_smoke/
 
+# Local build/delivery outputs and evaluation artifacts (keep analysis source).
+/.thesis-ppt-build/
+/deliverables/
+/log/eval/
+/log/pcpo_band_proxy_eval_seed0/
+/log/pcpo_proxy_smoke/
+**/.matplotlib/
+

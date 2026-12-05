@@ -28,12 +28,12 @@ class S4CLI(unittest.TestCase):
         self.assertEqual(configs[0][1]['policy_type'],'standard')
     def test_multiple_configs_and_explicit_single_feasibility_path(self):
         configs=self.invoke(['--agent_cfg','expert.yaml','--scenario_cfg','fppo_adv_train.yaml',
-          'fppo_adv_band_legacy_train.yaml','--feasibility_cfg','HJR.yaml','--mode','train_scenario'])
+          'fppo_adv_band_paper_core_train.yaml','--feasibility_cfg','HJR.yaml','--mode','train_scenario'])
         self.assertEqual(len(configs),2)
-        self.assertEqual(configs[1][1]['policy_type'],'fppo_adv_band_legacy')
+        self.assertEqual(configs[1][1]['policy_type'],'fppo_adv_band_paper_core')
         self.assertEqual(configs[1][2]['type'],'HJR')
     def test_all_registered_configs_parse_through_actual_cli(self):
-        names=['fppo_adv','fppo_adv_band_legacy','fppo_adv_pcpo_legacy','fppo_adv_pcpo_band_legacy','fppo_adv_band_paper_core']
+        names=['fppo_adv','fppo_adv_band_paper_core','fppo_adv_pcpo_proxy','fppo_adv_pcpo_band_proxy']
         for mode in ['train_scenario','eval']:
             suffix='train' if mode=='train_scenario' else 'eval'
             configs=self.invoke(['--agent_cfg','expert.yaml','--scenario_cfg']+[name+'_'+suffix+'.yaml' for name in names]+['--mode',mode])
@@ -47,7 +47,7 @@ class S4RealBuffer(unittest.TestCase):
         from frea.gym_carla.rollout_buffer import RolloutBuffer
         from test_boundary_s3 import build
         with patch.object(torch.cuda,'is_available',return_value=False):
-            for kind in ('band','pcpo','combined','paper'):
+            for kind in ('paper','proxy','proxy_band'):
                 p,config=build(kind)
                 agent=yaml.safe_load((ROOT/'frea/agent/config/expert.yaml').read_text())
                 feasibility=yaml.safe_load((ROOT/'frea/feasibility/config/HJR.yaml').read_text())

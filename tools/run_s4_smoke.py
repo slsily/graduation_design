@@ -19,7 +19,7 @@ import runpy
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('policy',choices=['fppo_adv','fppo_adv_band_legacy','fppo_adv_pcpo_legacy','fppo_adv_pcpo_band_legacy','fppo_adv_band_paper_core'])
+    parser.add_argument('policy',choices=['fppo_adv','fppo_adv_band_paper_core'])
     parser.add_argument('mode',choices=['train','eval'])
     parser.add_argument('--agent',choices=['expert','plant'],default='expert')
     parser.add_argument('--town',choices=['Town02','Town05'],default='Town02')
@@ -78,4 +78,6 @@ if __name__=='__main__':
                 except Exception as error: result['cleanup_error']=repr(error)
         files=list((ROOT/'log/s4_smoke/models'/(args.policy+tag)).rglob('*.torch'))
         result['checkpoints']=[{'path':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in files]
-        (ROOT/('plan/s4/'+args.policy+tag+'_'+args.mode+'.json')).write_text(json.dumps(result,indent=2),encoding='utf-8')
+        reports = ROOT/'log/s4_smoke/reports'
+        reports.mkdir(parents=True, exist_ok=True)
+        (reports/(args.policy+tag+'_'+args.mode+'.json')).write_text(json.dumps(result,indent=2),encoding='utf-8')
