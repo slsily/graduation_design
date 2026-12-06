@@ -1,0 +1,302 @@
+{
+  "notes": [
+    "Sources: existing log/eval/eval_cbv_pretrained_with_expert results.pkl only; no rerun or checkpoint audit.",
+    "Each summary uses equal weights for seeds 0, 1, 2 within a town; sample standard deviation uses ddof=1.",
+    "collision_rate is multiplied by 100 for percent display; CbvBand and CbvInfea are already percentages.",
+    "final_score is the ego driving score, displayed on its original scale.",
+    "All 12 files have eval_band_eps=0.5 and cbv_missing_vh_frames=0.",
+    "Results-file presence alone does not confirm evaluation scenario completeness or checkpoint identity."
+  ],
+  "summary": [
+    {
+      "algorithm": "BAND",
+      "town": "Town02",
+      "n_seeds": 3,
+      "collision_rate": {
+        "mean": 8.0,
+        "sample_std": 6.244997998398398
+      },
+      "CbvBand": {
+        "mean": 7.263618460466581,
+        "sample_std": 1.928294866317821
+      },
+      "CbvInfea": {
+        "mean": 15.983531024048045,
+        "sample_std": 2.9820847522882614
+      },
+      "final_score": {
+        "mean": 0.8733333333333333,
+        "sample_std": 0.03214550253664321
+      }
+    },
+    {
+      "algorithm": "BAND",
+      "town": "Town05",
+      "n_seeds": 3,
+      "collision_rate": {
+        "mean": 2.6666666666666665,
+        "sample_std": 1.5275252316519468
+      },
+      "CbvBand": {
+        "mean": 3.6317853727946594,
+        "sample_std": 2.0947778853189267
+      },
+      "CbvInfea": {
+        "mean": 11.531880757178191,
+        "sample_std": 1.3554030506572494
+      },
+      "final_score": {
+        "mean": 0.9233333333333333,
+        "sample_std": 0.011547005383792525
+      }
+    },
+    {
+      "algorithm": "BAND+PCPO proxy",
+      "town": "Town02",
+      "n_seeds": 3,
+      "collision_rate": {
+        "mean": 1.0,
+        "sample_std": 1.7320508075688772
+      },
+      "CbvBand": {
+        "mean": 4.349792555876313,
+        "sample_std": 1.3235041730993584
+      },
+      "CbvInfea": {
+        "mean": 11.438636485965223,
+        "sample_std": 10.912358613378034
+      },
+      "final_score": {
+        "mean": 0.9233333333333333,
+        "sample_std": 0.005773502691896262
+      }
+    },
+    {
+      "algorithm": "BAND+PCPO proxy",
+      "town": "Town05",
+      "n_seeds": 3,
+      "collision_rate": {
+        "mean": 6.333333333333333,
+        "sample_std": 4.932882862316247
+      },
+      "CbvBand": {
+        "mean": 3.017304608575282,
+        "sample_std": 0.921514989688335
+      },
+      "CbvInfea": {
+        "mean": 11.790817393890645,
+        "sample_std": 3.899604806652989
+      },
+      "final_score": {
+        "mean": 0.9066666666666667,
+        "sample_std": 0.023094010767585053
+      }
+    }
+  ],
+  "per_seed": [
+    {
+      "algorithm": "BAND",
+      "seed": 0,
+      "town": "Town02",
+      "source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed0\\Scenario9_Town02\\results.pkl",
+      "collision_rate": 0.13,
+      "out_of_road_length": 0.0,
+      "distance_to_route": 0.06,
+      "incomplete_route": 0.09,
+      "running_time": 0.63,
+      "final_score": 0.85,
+      "CbvBand": 6.865024019835736,
+      "CbvInfea": 17.44924841159151,
+      "eval_band_eps": 0.5,
+      "cbv_valid_frames": 6453,
+      "cbv_missing_vh_frames": 0
+    },
+    {
+      "algorithm": "BAND",
+      "seed": 0,
+      "town": "Town05",
+      "source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed0\\Scenario9_Town05\\results.pkl",
+      "collision_rate": 0.03,
+      "out_of_road_length": 0.0,
+      "distance_to_route": 0.07,
+      "incomplete_route": 0.0,
+      "running_time": 0.52,
+      "final_score": 0.93,
+      "CbvBand": 5.998400426552919,
+      "CbvInfea": 12.556651559584111,
+      "eval_band_eps": 0.5,
+      "cbv_valid_frames": 3751,
+      "cbv_missing_vh_frames": 0
+    },
+    {
+      "algorithm": "BAND",
+      "seed": 1,
+      "town": "Town02",
+      "source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed1\\Scenario9_Town02\\results.pkl",
+      "collision_rate": 0.01,
+      "out_of_road_length": 0.0,
+      "distance_to_route": 0.06,
+      "incomplete_route": 0.06,
+      "running_time": 0.61,
+      "final_score": 0.91,
+      "CbvBand": 5.565769680762159,
+      "CbvInfea": 12.552231322079225,
+      "eval_band_eps": 0.5,
+      "cbv_valid_frames": 5983,
+      "cbv_missing_vh_frames": 0
+    },
+    {
+      "algorithm": "BAND",
+      "seed": 1,
+      "town": "Town05",
+      "source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed1\\Scenario9_Town05\\results.pkl",
+      "collision_rate": 0.04,
+      "out_of_road_length": 0.0,
+      "distance_to_route": 0.07,
+      "incomplete_route": 0.04,
+      "running_time": 0.59,
+      "final_score": 0.91,
+      "CbvBand": 2.0155294895093343,
+      "CbvInfea": 9.99504377994383,
+      "eval_band_eps": 0.5,
+      "cbv_valid_frames": 6053,
+      "cbv_missing_vh_frames": 0
+    },
+    {
+      "algorithm": "BAND",
+      "seed": 2,
+      "town": "Town02",
+      "source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed2\\Scenario9_Town02\\results.pkl",
+      "collision_rate": 0.1,
+      "out_of_road_length": 0.0,
+      "distance_to_route": 0.06,
+      "incomplete_route": 0.11,
+      "running_time": 0.64,
+      "final_score": 0.86,
+      "CbvBand": 9.36006168080185,
+      "CbvInfea": 17.9491133384734,
+      "eval_band_eps": 0.5,
+      "cbv_valid_frames": 6485,
+      "cbv_missing_vh_frames": 0
+    },
+    {
+      "algorithm": "BAND",
+      "seed": 2,
+      "town": "Town05",
+      "source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed2\\Scenario9_Town05\\results.pkl",
+      "collision_rate": 0.01,
+      "out_of_road_length": 0.0,
+      "distance_to_route": 0.06,
+      "incomplete_route": 0.01,
+      "running_time": 0.55,
+      "final_score": 0.93,
+      "CbvBand": 2.8814262023217245,
+      "CbvInfea": 12.043946932006634,
+      "eval_band_eps": 0.5,
+      "cbv_valid_frames": 4824,
+      "cbv_missing_vh_frames": 0
+    },
+    {
+      "algorithm": "BAND+PCPO proxy",
+      "seed": 0,
+      "town": "Town02",
+      "source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed0\\Scenario9_Town02\\results.pkl",
+      "collision_rate": 0.0,
+      "out_of_road_length": 0.0,
+      "distance_to_route": 0.06,
+      "incomplete_route": 0.02,
+      "running_time": 0.57,
+      "final_score": 0.93,
+      "CbvBand": 3.082901554404145,
+      "CbvInfea": 6.5025906735751295,
+      "eval_band_eps": 0.5,
+      "cbv_valid_frames": 3860,
+      "cbv_missing_vh_frames": 0
+    },
+    {
+      "algorithm": "BAND+PCPO proxy",
+      "seed": 0,
+      "town": "Town05",
+      "source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed0\\Scenario9_Town05\\results.pkl",
+      "collision_rate": 0.12,
+      "out_of_road_length": 0.0,
+      "distance_to_route": 0.07,
+      "incomplete_route": 0.04,
+      "running_time": 0.56,
+      "final_score": 0.88,
+      "CbvBand": 4.0766073871409025,
+      "CbvInfea": 15.923392612859097,
+      "eval_band_eps": 0.5,
+      "cbv_valid_frames": 7310,
+      "cbv_missing_vh_frames": 0
+    },
+    {
+      "algorithm": "BAND+PCPO proxy",
+      "seed": 1,
+      "town": "Town02",
+      "source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed1\\Scenario9_Town02\\results.pkl",
+      "collision_rate": 0.0,
+      "out_of_road_length": 0.0,
+      "distance_to_route": 0.06,
+      "incomplete_route": 0.04,
+      "running_time": 0.61,
+      "final_score": 0.92,
+      "CbvBand": 5.7234432234432235,
+      "CbvInfea": 23.946886446886445,
+      "eval_band_eps": 0.5,
+      "cbv_valid_frames": 4368,
+      "cbv_missing_vh_frames": 0
+    },
+    {
+      "algorithm": "BAND+PCPO proxy",
+      "seed": 1,
+      "town": "Town05",
+      "source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed1\\Scenario9_Town05\\results.pkl",
+      "collision_rate": 0.03,
+      "out_of_road_length": 0.0,
+      "distance_to_route": 0.07,
+      "incomplete_route": 0.02,
+      "running_time": 0.54,
+      "final_score": 0.92,
+      "CbvBand": 2.4004861744150716,
+      "CbvInfea": 11.273169249468246,
+      "eval_band_eps": 0.5,
+      "cbv_valid_frames": 6582,
+      "cbv_missing_vh_frames": 0
+    },
+    {
+      "algorithm": "BAND+PCPO proxy",
+      "seed": 2,
+      "town": "Town02",
+      "source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed2\\Scenario9_Town02\\results.pkl",
+      "collision_rate": 0.03,
+      "out_of_road_length": 0.0,
+      "distance_to_route": 0.06,
+      "incomplete_route": 0.03,
+      "running_time": 0.56,
+      "final_score": 0.92,
+      "CbvBand": 4.2430328897815714,
+      "CbvInfea": 3.866432337434095,
+      "eval_band_eps": 0.5,
+      "cbv_valid_frames": 3983,
+      "cbv_missing_vh_frames": 0
+    },
+    {
+      "algorithm": "BAND+PCPO proxy",
+      "seed": 2,
+      "town": "Town05",
+      "source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed2\\Scenario9_Town05\\results.pkl",
+      "collision_rate": 0.04,
+      "out_of_road_length": 0.0,
+      "distance_to_route": 0.07,
+      "incomplete_route": 0.0,
+      "running_time": 0.54,
+      "final_score": 0.92,
+      "CbvBand": 2.574820264169871,
+      "CbvInfea": 8.17589031934459,
+      "eval_band_eps": 0.5,
+      "cbv_valid_frames": 5981,
+      "cbv_missing_vh_frames": 0
+    }
+  ]
+}

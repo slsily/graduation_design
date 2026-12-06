@@ -1,0 +1,566 @@
+{
+  "models": [
+    {
+      "id": "Town02-H0",
+      "town": "Town02",
+      "seed": 0,
+      "episode_from_filename": 2000000,
+      "path": "frea\\feasibility\\model_ckpt\\min_dis_threshold_0.1_seed0\\Scenario9_Town02\\model.HJR.2000000.torch",
+      "sha256": "d9877d53dc5ace1a36692d929c976a63276b1dd58073dfd949628ba0ac76de62",
+      "vh_tensor_sha256": "8dcd556077dc8413fc7a3a5a1c5438dd4d2e928e67850c82c0abac674357db25",
+      "normalization": {
+        "state_avg": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "state_std": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "value_avg": [
+          0.0
+        ],
+        "value_std": [
+          1.0
+        ]
+      },
+      "min_dis_threshold_from_path": 0.1,
+      "M_from_current_config": 18,
+      "training_entry": "frea/feasibility/train_feasibility.py",
+      "candidate_dataset": "frea\\feasibility\\data\\Scenario9_Town02\\merged_data.hdf5",
+      "actual_historical_training_provenance": "Unverified: no training log, embedded config or dataset fingerprint."
+    },
+    {
+      "id": "Town02-H1",
+      "town": "Town02",
+      "seed": 1,
+      "episode_from_filename": 2000000,
+      "path": "frea\\feasibility\\model_ckpt\\min_dis_threshold_0.1_seed1\\Scenario9_Town02\\model.HJR.2000000.torch",
+      "sha256": "129717012ca037ce33e914215542db44f8fac5319b3dba577aa809f6ca00a5f7",
+      "vh_tensor_sha256": "5f45ab8a86c6c9525352a5f3c29de459b62520c834f7fea62e88ea500d6d26a9",
+      "normalization": {
+        "state_avg": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "state_std": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "value_avg": [
+          0.0
+        ],
+        "value_std": [
+          1.0
+        ]
+      },
+      "min_dis_threshold_from_path": 0.1,
+      "M_from_current_config": 18,
+      "training_entry": "frea/feasibility/train_feasibility.py",
+      "candidate_dataset": "frea\\feasibility\\data\\Scenario9_Town02\\merged_data.hdf5",
+      "actual_historical_training_provenance": "Unverified: no training log, embedded config or dataset fingerprint."
+    },
+    {
+      "id": "Town02-H2",
+      "town": "Town02",
+      "seed": 2,
+      "episode_from_filename": 2000000,
+      "path": "frea\\feasibility\\model_ckpt\\min_dis_threshold_0.1_seed2\\Scenario9_Town02\\model.HJR.2000000.torch",
+      "sha256": "34fc50fe2d87e76982b4488a2fb61607c8def6769a32d313adad2651d7489557",
+      "vh_tensor_sha256": "05561db25ff032a3e942a9ccec7b4c5b76a6a03c26ce89c9da44a141857297e3",
+      "normalization": {
+        "state_avg": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "state_std": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "value_avg": [
+          0.0
+        ],
+        "value_std": [
+          1.0
+        ]
+      },
+      "min_dis_threshold_from_path": 0.1,
+      "M_from_current_config": 18,
+      "training_entry": "frea/feasibility/train_feasibility.py",
+      "candidate_dataset": "frea\\feasibility\\data\\Scenario9_Town02\\merged_data.hdf5",
+      "actual_historical_training_provenance": "Unverified: no training log, embedded config or dataset fingerprint."
+    },
+    {
+      "id": "Town05-H0",
+      "town": "Town05",
+      "seed": 0,
+      "episode_from_filename": 2000000,
+      "path": "frea\\feasibility\\model_ckpt\\min_dis_threshold_0.1_seed0\\Scenario9_Town05\\model.HJR.2000000.torch",
+      "sha256": "cd90f7156bba21d61602edf56482cb1c4029f2ac4d217eb5eb7774265134cc5b",
+      "vh_tensor_sha256": "3ad0d8629579240c360f034eb32d55c026e426112e42e96854f5913efc8cbee3",
+      "normalization": {
+        "state_avg": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "state_std": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "value_avg": [
+          0.0
+        ],
+        "value_std": [
+          1.0
+        ]
+      },
+      "min_dis_threshold_from_path": 0.1,
+      "M_from_current_config": 18,
+      "training_entry": "frea/feasibility/train_feasibility.py",
+      "candidate_dataset": "frea\\feasibility\\data\\Scenario9_Town05\\merged_data.hdf5",
+      "actual_historical_training_provenance": "Unverified: no training log, embedded config or dataset fingerprint."
+    },
+    {
+      "id": "Town05-H1",
+      "town": "Town05",
+      "seed": 1,
+      "episode_from_filename": 2000000,
+      "path": "frea\\feasibility\\model_ckpt\\min_dis_threshold_0.1_seed1\\Scenario9_Town05\\model.HJR.2000000.torch",
+      "sha256": "9702d8fcbd7fe02b0388a298f939ca2bd87604dff984fbf6a368eb310dd31ffa",
+      "vh_tensor_sha256": "f9a53ea0083c9c791de69a197ac6ed3924ca6210f78aaa556f0a4fb1a4248345",
+      "normalization": {
+        "state_avg": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "state_std": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "value_avg": [
+          0.0
+        ],
+        "value_std": [
+          1.0
+        ]
+      },
+      "min_dis_threshold_from_path": 0.1,
+      "M_from_current_config": 18,
+      "training_entry": "frea/feasibility/train_feasibility.py",
+      "candidate_dataset": "frea\\feasibility\\data\\Scenario9_Town05\\merged_data.hdf5",
+      "actual_historical_training_provenance": "Unverified: no training log, embedded config or dataset fingerprint."
+    },
+    {
+      "id": "Town05-H2",
+      "town": "Town05",
+      "seed": 2,
+      "episode_from_filename": 2000000,
+      "path": "frea\\feasibility\\model_ckpt\\min_dis_threshold_0.1_seed2\\Scenario9_Town05\\model.HJR.2000000.torch",
+      "sha256": "b96770bb20f31bb981a07ba84e1376cd7dfc2ff97ac0eaef8a9995da622b000e",
+      "vh_tensor_sha256": "ce5c37f9b824beffbb56d85df6783232c9dace6b7708125d78f35b7350fb0aee",
+      "normalization": {
+        "state_avg": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "state_std": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "value_avg": [
+          0.0
+        ],
+        "value_std": [
+          1.0
+        ]
+      },
+      "min_dis_threshold_from_path": 0.1,
+      "M_from_current_config": 18,
+      "training_entry": "frea/feasibility/train_feasibility.py",
+      "candidate_dataset": "frea\\feasibility\\data\\Scenario9_Town05\\merged_data.hdf5",
+      "actual_historical_training_provenance": "Unverified: no training log, embedded config or dataset fingerprint."
+    }
+  ],
+  "candidate_training_data": [
+    {
+      "town": "Town02",
+      "path": "frea\\feasibility\\data\\Scenario9_Town02\\merged_data.hdf5",
+      "sha256": "9ce54ea8c90df92fa7c4086758e440f3cf4a23f1a5d8510877369834227b56fa",
+      "attrs": {
+        "action_dim": 3,
+        "length": 300000,
+        "obs_shape": [
+          3,
+          6
+        ]
+      },
+      "groups": [
+        {
+          "name": "behavior_standard_data",
+          "n": 100000,
+          "third_row_padding_pct": 5.609
+        },
+        {
+          "name": "expert_ppo-ego-goal_data",
+          "n": 100000,
+          "third_row_padding_pct": 40.024
+        },
+        {
+          "name": "expert_standard_data",
+          "n": 100000,
+          "third_row_padding_pct": 7.99
+        }
+      ],
+      "feature_min": [
+        [
+          0.0,
+          -0.0,
+          4.901683330535889,
+          2.128324270248413,
+          0.0,
+          -7.475021839141846
+        ],
+        [
+          -24.959674835205078,
+          -24.83349609375,
+          0.0,
+          0.0,
+          -3.141592502593994,
+          -15.942598342895508
+        ],
+        [
+          -24.991552352905273,
+          -24.989587783813477,
+          0.0,
+          0.0,
+          -3.141592502593994,
+          -15.483705520629883
+        ]
+      ],
+      "feature_max": [
+        [
+          0.0,
+          -0.0,
+          4.901683330535889,
+          2.128324270248413,
+          0.0,
+          14.167880058288574
+        ],
+        [
+          24.998369216918945,
+          24.88332748413086,
+          8.46804141998291,
+          2.8910882472991943,
+          3.141592502593994,
+          21.586589813232422
+        ],
+        [
+          24.99822425842285,
+          24.883586883544922,
+          8.46804141998291,
+          2.8910882472991943,
+          3.1415927410125732,
+          19.95563507080078
+        ]
+      ],
+      "third_row_padding_pct": 17.874333333333333,
+      "provenance": "Canonical local candidate dataset; no historical training log or embedded dataset hash proves these exact bytes trained the checkpoint."
+    },
+    {
+      "town": "Town05",
+      "path": "frea\\feasibility\\data\\Scenario9_Town05\\merged_data.hdf5",
+      "sha256": "0c7d3f06280c3232f58298aba98647bdcd1547c7355fabd03ba988f43493daa7",
+      "attrs": {
+        "action_dim": 3,
+        "length": 300000,
+        "obs_shape": [
+          3,
+          6
+        ]
+      },
+      "groups": [
+        {
+          "name": "behavior_standard_data",
+          "n": 100000,
+          "third_row_padding_pct": 12.128
+        },
+        {
+          "name": "expert_ppo-ego-goal_data",
+          "n": 100000,
+          "third_row_padding_pct": 32.757
+        },
+        {
+          "name": "expert_standard_data",
+          "n": 100000,
+          "third_row_padding_pct": 17.59
+        }
+      ],
+      "feature_min": [
+        [
+          0.0,
+          -0.0,
+          4.901683330535889,
+          2.128324270248413,
+          0.0,
+          -6.9089179039001465
+        ],
+        [
+          -24.963623046875,
+          -24.777280807495117,
+          0.0,
+          0.0,
+          -3.1415927410125732,
+          -15.255623817443848
+        ],
+        [
+          -24.97039222717285,
+          -24.92136573791504,
+          0.0,
+          0.0,
+          -3.1415927410125732,
+          -12.005620002746582
+        ]
+      ],
+      "feature_max": [
+        [
+          0.0,
+          -0.0,
+          4.901683330535889,
+          2.128324270248413,
+          0.0,
+          16.409549713134766
+        ],
+        [
+          24.984270095825195,
+          24.87209701538086,
+          8.46804141998291,
+          2.8910882472991943,
+          3.1415927410125732,
+          21.764341354370117
+        ],
+        [
+          24.998788833618164,
+          24.963245391845703,
+          8.46804141998291,
+          2.8910882472991943,
+          3.1415927410125732,
+          20.06313705444336
+        ]
+      ],
+      "third_row_padding_pct": 20.825,
+      "provenance": "Canonical local candidate dataset; no historical training log or embedded dataset hash proves these exact bytes trained the checkpoint."
+    }
+  ],
+  "suitability": {
+    "technical_input_compatibility": true,
+    "validated_physical_feasibility_or_full_distribution_coverage": false,
+    "permitted_interpretation": "Conditional fixed learned-model diagnostic comparison, not validated physical feasibility ground truth.",
+    "reason": "Training feature semantics and padding are compatible, but joint support/calibration and exact historical dataset provenance are unverified; marginal range exceedance and degenerate target widths exist.",
+    "candidate_training_data_size_diagnostics": [
+      {
+        "town": "Town02",
+        "present_target_count": 298948,
+        "nonpositive_target_size_count": 30158,
+        "nonpositive_target_size_pct": 10.088042067516758
+      },
+      {
+        "town": "Town05",
+        "present_target_count": 298779,
+        "nonpositive_target_size_count": 31585,
+        "nonpositive_target_size_pct": 10.57135876350078
+      }
+    ]
+  }
+}
