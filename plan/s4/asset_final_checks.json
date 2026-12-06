@@ -1,6 +1,0 @@
-{
-  "D:\\work\\cug\\paper\\FREA-main\\FREA-main\\frea\\feasibility\\model_ckpt\\min_dis_threshold_0.1_seed0\\Scenario9_Town02\\model.HJR.2000000.torch": true,
-  "D:\\work\\cug\\paper\\FREA-main\\FREA-main\\frea\\feasibility\\model_ckpt\\min_dis_threshold_0.1_seed0\\Scenario9_Town05\\model.HJR.2000000.torch": true,
-  "D:\\work\\cug\\paper\\FREA-main\\FREA-main\\frea\\agent\\model_ckpt\\PlanT_medium\\checkpoints\\PlanT_pretrain.ckpt": true,
-  "D:\\work\\cug\\paper\\FREA-main\\FREA-main\\frea\\agent\\model_ckpt\\PlanT_medium\\checkpoints\\bert-medium\\config.json": true
-}
