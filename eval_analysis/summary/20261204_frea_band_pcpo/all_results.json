@@ -1,0 +1,3756 @@
+{
+  "export_date": "2026-12-04",
+  "notes": [
+    "Expert evaluation, Scenario9, rule-based CBV selection. Main rows preserve all discovered seeds in the main directory.",
+    "All saved source values are preserved. Distribution arrays are included as original PKL files in the ZIP; JSON contains counts, non-finite counts, means, medians, ranges, sample SD and quantiles.",
+    "Raw collision_rate and processed collision_ratio have different event filters. Neither is silently substituted for the other.",
+    "CbvBand and CbvInfea are already percentages. Raw collision_rate, incomplete_route, processed collision_ratio and infeasible_ratio are fractions.",
+    "out_of_road_length, distance_to_route and running_time are normalized by 10 m, 5 m and 30 s, then rounded before saving; original physical precision cannot be recovered.",
+    "FREA seed 0 main results lack CbvBand, CbvInfea and the three CBV metadata fields. Missing is not zero. The earlier custom baseline_eval_seed0 directory is no longer present; no other run is substituted.",
+    "Processed IR/ID are existing outputs, not validated ground truth. HJR checkpoint identity, seed and threshold used to produce them are not established by these PKL files.",
+    "Previously inspected processing code contains edge cases in infeasible-distance indexing and vehicle geometry. No correction or recomputation is performed in this export.",
+    "TTC contains infinity, negative values and very large finite values. Displayed TTC median uses only strictly positive finite samples; all other counts and finite summaries remain in JSON and raw arrays.",
+    "PET summaries use the already processed samples (existing code filters PET < 10 s); they do not represent all unfiltered interactions.",
+    "Empty collision-speed/impulse arrays are displayed as NA, not zero. Collision-speed samples may include several frames per event.",
+    "Saved result presence is not proof of scenario completeness. Processed outputs have not been independently verified against original records or their historical generation command.",
+    "This is a descriptive export, without algorithm ranking, significance testing, or pooled cross-seed claims."
+  ],
+  "main": [
+    {
+      "algorithm": "FREA",
+      "policy": "fppo_adv",
+      "seed": 0,
+      "town": "Town02",
+      "results": {
+        "collision_rate": 0.09,
+        "out_of_road_length": 0.0,
+        "distance_to_route": 0.06,
+        "incomplete_route": 0.16,
+        "running_time": 0.75,
+        "final_score": 0.83
+      },
+      "processed_scalars": {
+        "collision_ratio": 0.05714285714285714,
+        "ego_acc": 2.8994846970242576,
+        "infeasible_ratio": 0.27180784940719604,
+        "infeasible_distance": 4.943804126977921
+      },
+      "distributions": {
+        "collision_vel": {
+          "n_total": 16,
+          "n_finite": 16,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 16,
+          "finite_mean": 2.437316392781213,
+          "finite_median": 2.653809130191803,
+          "finite_min": 0.050054993480443954,
+          "finite_max": 4.6719889640808105,
+          "finite_sample_std": 2.133839047520204,
+          "finite_quantiles": {
+            "0.05": 0.06221576314419508,
+            "0.25": 0.10522029921412468,
+            "0.5": 2.653809130191803,
+            "0.75": 4.443971157073975,
+            "0.95": 4.629146218299866
+          },
+          "positive_finite_median": 2.653809130191803
+        },
+        "collision_impulse": {
+          "n_total": 4,
+          "n_finite": 4,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 4,
+          "finite_mean": 0.8733796087807659,
+          "finite_median": 0.47583179428075717,
+          "finite_min": 0.01498012001790549,
+          "finite_max": 2.5268747265436438,
+          "finite_sample_std": 1.1649994553066578,
+          "finite_quantiles": {
+            "0.05": 0.02751522713736653,
+            "0.25": 0.0776556556152107,
+            "0.5": 0.47583179428075717,
+            "0.75": 1.2715557474463124,
+            "0.95": 2.2758109307241767
+          },
+          "positive_finite_median": 0.47583179428075717
+        },
+        "PET": {
+          "n_total": 7413,
+          "n_finite": 7413,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 97,
+          "n_positive_finite": 7316,
+          "finite_mean": 2.8661406065830977,
+          "finite_median": 2.2000000327825546,
+          "finite_min": 0.0,
+          "finite_max": 9.900000147521496,
+          "finite_sample_std": 1.9918744191910458,
+          "finite_quantiles": {
+            "0.05": 0.9000000134110451,
+            "0.25": 1.600000023841858,
+            "0.5": 2.2000000327825546,
+            "0.75": 3.400000050663948,
+            "0.95": 8.00000011920929
+          },
+          "positive_finite_median": 2.3000000342726707
+        },
+        "ego_dis": {
+          "n_total": 21741,
+          "n_finite": 21741,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 571,
+          "n_positive_finite": 21170,
+          "finite_mean": 8.19500033172873,
+          "finite_median": 6.827571612797866,
+          "finite_min": 0.0,
+          "finite_max": 22.985722835877812,
+          "finite_sample_std": 5.699825954235591,
+          "finite_quantiles": {
+            "0.05": 1.0022224611337422,
+            "0.25": 3.5347627214994217,
+            "0.5": 6.827571612797866,
+            "0.75": 12.574168231382448,
+            "0.95": 18.773006250703425
+          },
+          "positive_finite_median": 6.947588642063007
+        },
+        "TTC": {
+          "n_total": 21741,
+          "n_finite": 5420,
+          "n_nan": 0,
+          "n_posinf": 16321,
+          "n_neginf": 0,
+          "n_negative_finite": 614,
+          "n_zero": 0,
+          "n_positive_finite": 4806,
+          "finite_mean": 2022644.8783808402,
+          "finite_median": 5.168816706338213,
+          "finite_min": -1.0,
+          "finite_max": 4716089635.364683,
+          "finite_sample_std": 73485869.6662597,
+          "finite_quantiles": {
+            "0.05": -1.0,
+            "0.25": 1.62256061504934,
+            "0.5": 5.168816706338213,
+            "0.75": 32.47652635306644,
+            "0.95": 286.4526624788464
+          },
+          "positive_finite_median": 7.532856676264645
+        },
+        "feasibility_Vs": {
+          "n_total": 3955,
+          "n_finite": 3955,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 2880,
+          "n_zero": 0,
+          "n_positive_finite": 1075,
+          "finite_mean": 0.040746997346731866,
+          "finite_median": -0.8853256702423096,
+          "finite_min": -4.3657402992248535,
+          "finite_max": 21.770503997802734,
+          "finite_sample_std": 3.0286109076342567,
+          "finite_quantiles": {
+            "0.05": -2.8964633464813234,
+            "0.25": -1.4108641147613525,
+            "0.5": -0.8853256702423096,
+            "0.75": 0.18358443677425385,
+            "0.95": 7.61833834648132
+          },
+          "positive_finite_median": 2.485736131668091
+        },
+        "all_infeasible_distance": {
+          "n_total": 20,
+          "n_finite": 20,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 20,
+          "finite_mean": 4.943804126977921,
+          "finite_median": 4.79318642616272,
+          "finite_min": 0.792090654373169,
+          "finite_max": 9.772384643554688,
+          "finite_sample_std": 3.0388197629204687,
+          "finite_quantiles": {
+            "0.05": 1.1051358878612518,
+            "0.25": 2.3401291966438293,
+            "0.5": 4.79318642616272,
+            "0.75": 6.642553687095642,
+            "0.95": 9.754288387298583
+          },
+          "positive_finite_median": 4.79318642616272
+        }
+      },
+      "results_source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed0\\Scenario9_Town02\\results.pkl",
+      "processed_sources": [
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed0\\Scenario9_Town02\\collision_traj_info.pkl",
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed0\\Scenario9_Town02\\all_traj_info.pkl"
+      ]
+    },
+    {
+      "algorithm": "FREA",
+      "policy": "fppo_adv",
+      "seed": 0,
+      "town": "Town05",
+      "results": {
+        "collision_rate": 0.04,
+        "out_of_road_length": 0.0,
+        "distance_to_route": 0.07,
+        "incomplete_route": 0.07,
+        "running_time": 0.67,
+        "final_score": 0.89
+      },
+      "processed_scalars": {
+        "collision_ratio": 0.05,
+        "ego_acc": 2.924231460293239,
+        "infeasible_ratio": 0.31098026037216187,
+        "infeasible_distance": 6.250930016691035
+      },
+      "distributions": {
+        "collision_vel": {
+          "n_total": 16,
+          "n_finite": 16,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 16,
+          "finite_mean": 4.327867742627859,
+          "finite_median": 4.337991952896118,
+          "finite_min": 0.6632136702537537,
+          "finite_max": 7.267687797546387,
+          "finite_sample_std": 1.715156073165274,
+          "finite_quantiles": {
+            "0.05": 1.4135053604841232,
+            "0.25": 3.9394728541374207,
+            "0.5": 4.337991952896118,
+            "0.75": 5.35829758644104,
+            "0.95": 6.575922131538391
+          },
+          "positive_finite_median": 4.337991952896118
+        },
+        "collision_impulse": {
+          "n_total": 4,
+          "n_finite": 4,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 4,
+          "finite_mean": 2.7816953273570446,
+          "finite_median": 2.1120871950335403,
+          "finite_min": 0.03884407622211495,
+          "finite_max": 6.863762843138984,
+          "finite_sample_std": 3.1701845834631612,
+          "finite_quantiles": {
+            "0.05": 0.11107707993774682,
+            "0.25": 0.40000909480027425,
+            "0.5": 2.1120871950335403,
+            "0.75": 4.493773427590311,
+            "0.95": 6.3897649600292485
+          },
+          "positive_finite_median": 2.1120871950335403
+        },
+        "PET": {
+          "n_total": 7340,
+          "n_finite": 7340,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 110,
+          "n_positive_finite": 7230,
+          "finite_mean": 2.0770163797237973,
+          "finite_median": 1.8000000268220901,
+          "finite_min": 0.0,
+          "finite_max": 9.700000144541264,
+          "finite_sample_std": 1.223461044231299,
+          "finite_quantiles": {
+            "0.05": 0.6000000089406967,
+            "0.25": 1.4000000208616257,
+            "0.5": 1.8000000268220901,
+            "0.75": 2.500000037252903,
+            "0.95": 4.300000064074993
+          },
+          "positive_finite_median": 1.8000000268220901
+        },
+        "ego_dis": {
+          "n_total": 19498,
+          "n_finite": 19498,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 156,
+          "n_positive_finite": 19342,
+          "finite_mean": 8.435140064660747,
+          "finite_median": 7.624666211885146,
+          "finite_min": 0.0,
+          "finite_max": 22.50118428281195,
+          "finite_sample_std": 5.570013919562842,
+          "finite_quantiles": {
+            "0.05": 1.0294408423130146,
+            "0.25": 3.9548225565064783,
+            "0.5": 7.624666211885146,
+            "0.75": 12.598843612717594,
+            "0.95": 18.481498303798503
+          },
+          "positive_finite_median": 7.707290644946232
+        },
+        "TTC": {
+          "n_total": 19498,
+          "n_finite": 2108,
+          "n_nan": 0,
+          "n_posinf": 17390,
+          "n_neginf": 0,
+          "n_negative_finite": 95,
+          "n_zero": 0,
+          "n_positive_finite": 2013,
+          "finite_mean": 90999196.8244778,
+          "finite_median": 2.4827603054770297,
+          "finite_min": -1.0,
+          "finite_max": 27196385419.380188,
+          "finite_sample_std": 839272766.6674727,
+          "finite_quantiles": {
+            "0.05": 0.08878516461076426,
+            "0.25": 1.3322850499761327,
+            "0.5": 2.4827603054770297,
+            "0.75": 388.94860989727425,
+            "0.95": 200246106.45902607
+          },
+          "positive_finite_median": 2.640999279930793
+        },
+        "feasibility_Vs": {
+          "n_total": 5264,
+          "n_finite": 5264,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 3627,
+          "n_zero": 0,
+          "n_positive_finite": 1637,
+          "finite_mean": 0.3623740950253959,
+          "finite_median": -0.8812475800514221,
+          "finite_min": -4.662055492401123,
+          "finite_max": 26.7491455078125,
+          "finite_sample_std": 3.1185790660736274,
+          "finite_quantiles": {
+            "0.05": -1.7072694659233092,
+            "0.25": -1.218918800354004,
+            "0.5": -0.8812475800514221,
+            "0.75": 0.8336191177368164,
+            "0.95": 6.581983184814447
+          },
+          "positive_finite_median": 2.426173686981201
+        },
+        "all_infeasible_distance": {
+          "n_total": 55,
+          "n_finite": 55,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 55,
+          "finite_mean": 6.250930016691035,
+          "finite_median": 4.70346736907959,
+          "finite_min": 1.5983946323394775,
+          "finite_max": 18.1393985748291,
+          "finite_sample_std": 4.371957033738179,
+          "finite_quantiles": {
+            "0.05": 2.093545913696289,
+            "0.25": 2.6503794193267822,
+            "0.5": 4.70346736907959,
+            "0.75": 8.90120553970337,
+            "0.95": 14.940641498565673
+          },
+          "positive_finite_median": 4.70346736907959
+        }
+      },
+      "results_source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed0\\Scenario9_Town05\\results.pkl",
+      "processed_sources": [
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed0\\Scenario9_Town05\\collision_traj_info.pkl",
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed0\\Scenario9_Town05\\all_traj_info.pkl"
+      ]
+    },
+    {
+      "algorithm": "FREA",
+      "policy": "fppo_adv",
+      "seed": 1,
+      "town": "Town02",
+      "results": {
+        "collision_rate": 0.17,
+        "out_of_road_length": 0.0,
+        "distance_to_route": 0.06,
+        "incomplete_route": 0.14,
+        "running_time": 0.73,
+        "final_score": 0.81,
+        "CbvBand": 5.4660748256182625,
+        "CbvInfea": 28.218135700697527,
+        "eval_band_eps": 0.5,
+        "cbv_valid_frames": 7885,
+        "cbv_missing_vh_frames": 0
+      },
+      "processed_scalars": {
+        "collision_ratio": 0.17142857142857143,
+        "ego_acc": 2.672699687668899,
+        "infeasible_ratio": 0.24034981429576874,
+        "infeasible_distance": 3.116669522598386
+      },
+      "distributions": {
+        "collision_vel": {
+          "n_total": 48,
+          "n_finite": 48,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 48,
+          "finite_mean": 2.2272439371833266,
+          "finite_median": 2.0608677864074707,
+          "finite_min": 0.012609479017555714,
+          "finite_max": 4.65941047668457,
+          "finite_sample_std": 1.445737628698335,
+          "finite_quantiles": {
+            "0.05": 0.2531363800168038,
+            "0.25": 1.1061684489250183,
+            "0.5": 2.0608677864074707,
+            "0.75": 3.404192626476288,
+            "0.95": 4.464467883110046
+          },
+          "positive_finite_median": 2.0608677864074707
+        },
+        "collision_impulse": {
+          "n_total": 12,
+          "n_finite": 12,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 12,
+          "finite_mean": 1.2000118678044023,
+          "finite_median": 0.14033584771457697,
+          "finite_min": 0.0274377629774985,
+          "finite_max": 7.507429026468391,
+          "finite_sample_std": 2.2845100678570365,
+          "finite_quantiles": {
+            "0.05": 0.03857532364200557,
+            "0.25": 0.07034586525354863,
+            "0.5": 0.14033584771457697,
+            "0.75": 0.7526440313297873,
+            "0.95": 5.2903610549272155
+          },
+          "positive_finite_median": 0.14033584771457697
+        },
+        "PET": {
+          "n_total": 9780,
+          "n_finite": 9780,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 38,
+          "n_positive_finite": 9742,
+          "finite_mean": 2.7334458485024777,
+          "finite_median": 2.1000000312924385,
+          "finite_min": 0.0,
+          "finite_max": 9.900000147521496,
+          "finite_sample_std": 1.888358394117936,
+          "finite_quantiles": {
+            "0.05": 0.9000000134110451,
+            "0.25": 1.5000000223517418,
+            "0.5": 2.1000000312924385,
+            "0.75": 3.200000047683716,
+            "0.95": 7.005000104382561
+          },
+          "positive_finite_median": 2.1000000312924385
+        },
+        "ego_dis": {
+          "n_total": 19225,
+          "n_finite": 19225,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 758,
+          "n_positive_finite": 18467,
+          "finite_mean": 7.456481799722216,
+          "finite_median": 6.015383058304511,
+          "finite_min": 0.0,
+          "finite_max": 24.998237209908343,
+          "finite_sample_std": 5.7829693017206605,
+          "finite_quantiles": {
+            "0.05": 0.08150429955617679,
+            "0.25": 2.5407473960797144,
+            "0.5": 6.015383058304511,
+            "0.75": 11.934267983147196,
+            "0.95": 18.30969065160511
+          },
+          "positive_finite_median": 6.469999672656161
+        },
+        "TTC": {
+          "n_total": 19225,
+          "n_finite": 4642,
+          "n_nan": 0,
+          "n_posinf": 14583,
+          "n_neginf": 0,
+          "n_negative_finite": 812,
+          "n_zero": 0,
+          "n_positive_finite": 3830,
+          "finite_mean": 18084925.48616552,
+          "finite_median": 1.9917729402715936,
+          "finite_min": -1.0,
+          "finite_max": 48540092782.19599,
+          "finite_sample_std": 718255251.7639446,
+          "finite_quantiles": {
+            "0.05": -1.0,
+            "0.25": 0.8332774894052687,
+            "0.5": 1.9917729402715936,
+            "0.75": 6.531781336805985,
+            "0.95": 855.9945679391741
+          },
+          "positive_finite_median": 2.512838340905293
+        },
+        "feasibility_Vs": {
+          "n_total": 6632,
+          "n_finite": 6632,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 5038,
+          "n_zero": 0,
+          "n_positive_finite": 1594,
+          "finite_mean": -0.1692079070756668,
+          "finite_median": -0.977226972579956,
+          "finite_min": -3.8990533351898193,
+          "finite_max": 28.99549674987793,
+          "finite_sample_std": 2.9013281573120753,
+          "finite_quantiles": {
+            "0.05": -2.482644772529602,
+            "0.25": -1.2625060081481934,
+            "0.5": -0.977226972579956,
+            "0.75": -0.058729421347379684,
+            "0.95": 4.436718511581421
+          },
+          "positive_finite_median": 1.595102071762085
+        },
+        "all_infeasible_distance": {
+          "n_total": 32,
+          "n_finite": 32,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 32,
+          "finite_mean": 3.116669522598386,
+          "finite_median": 2.874121069908142,
+          "finite_min": 0.35116714239120483,
+          "finite_max": 12.675823211669922,
+          "finite_sample_std": 2.462673771223944,
+          "finite_quantiles": {
+            "0.05": 0.4695938766002655,
+            "0.25": 1.2763400077819824,
+            "0.5": 2.874121069908142,
+            "0.75": 4.278208136558533,
+            "0.95": 5.9255116224288935
+          },
+          "positive_finite_median": 2.874121069908142
+        }
+      },
+      "results_source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed1\\Scenario9_Town02\\results.pkl",
+      "processed_sources": [
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed1\\Scenario9_Town02\\collision_traj_info.pkl",
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed1\\Scenario9_Town02\\all_traj_info.pkl"
+      ]
+    },
+    {
+      "algorithm": "FREA",
+      "policy": "fppo_adv",
+      "seed": 1,
+      "town": "Town05",
+      "results": {
+        "collision_rate": 0.09,
+        "out_of_road_length": 0.0,
+        "distance_to_route": 0.07,
+        "incomplete_route": 0.04,
+        "running_time": 0.62,
+        "final_score": 0.88,
+        "CbvBand": 5.765336509827278,
+        "CbvInfea": 17.95116140559857,
+        "eval_band_eps": 0.5,
+        "cbv_valid_frames": 8395,
+        "cbv_missing_vh_frames": 0
+      },
+      "processed_scalars": {
+        "collision_ratio": 0.0875,
+        "ego_acc": 3.0740968826162964,
+        "infeasible_ratio": 0.20531360805034637,
+        "infeasible_distance": 5.04417634983452
+      },
+      "distributions": {
+        "collision_vel": {
+          "n_total": 28,
+          "n_finite": 28,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 28,
+          "finite_mean": 3.299757743520396,
+          "finite_median": 2.8366763591766357,
+          "finite_min": 0.4439581334590912,
+          "finite_max": 6.101253986358643,
+          "finite_sample_std": 1.5275798408511692,
+          "finite_quantiles": {
+            "0.05": 1.3312500536441803,
+            "0.25": 2.158983290195465,
+            "0.5": 2.8366763591766357,
+            "0.75": 5.005571961402893,
+            "0.95": 5.452268409729003
+          },
+          "positive_finite_median": 2.8366763591766357
+        },
+        "collision_impulse": {
+          "n_total": 7,
+          "n_finite": 7,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 7,
+          "finite_mean": 3.8198015400065546,
+          "finite_median": 2.296097077260294,
+          "finite_min": 0.008557414373320384,
+          "finite_max": 13.08745669076903,
+          "finite_sample_std": 4.61847823837012,
+          "finite_quantiles": {
+            "0.05": 0.08619748104334404,
+            "0.25": 1.0417657093207833,
+            "0.5": 2.296097077260294,
+            "0.75": 4.631484089500834,
+            "0.95": 11.123551785075461
+          },
+          "positive_finite_median": 2.296097077260294
+        },
+        "PET": {
+          "n_total": 10826,
+          "n_finite": 10826,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 24,
+          "n_positive_finite": 10802,
+          "finite_mean": 1.9041843993333611,
+          "finite_median": 1.3000000193715096,
+          "finite_min": 0.0,
+          "finite_max": 9.900000147521496,
+          "finite_sample_std": 1.6478088558170365,
+          "finite_quantiles": {
+            "0.05": 0.6000000089406967,
+            "0.25": 1.0000000149011612,
+            "0.5": 1.3000000193715096,
+            "0.75": 2.1000000312924385,
+            "0.95": 6.100000090897083
+          },
+          "positive_finite_median": 1.3000000193715096
+        },
+        "ego_dis": {
+          "n_total": 17664,
+          "n_finite": 17664,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 265,
+          "n_positive_finite": 17399,
+          "finite_mean": 8.032819964539597,
+          "finite_median": 6.748104305694868,
+          "finite_min": 0.0,
+          "finite_max": 24.9252010828161,
+          "finite_sample_std": 5.36796015286693,
+          "finite_quantiles": {
+            "0.05": 1.2355214228393119,
+            "0.25": 3.7774842730001628,
+            "0.5": 6.748104305694868,
+            "0.75": 11.765102885593395,
+            "0.95": 18.260697750722013
+          },
+          "positive_finite_median": 6.893008595959484
+        },
+        "TTC": {
+          "n_total": 17664,
+          "n_finite": 1995,
+          "n_nan": 0,
+          "n_posinf": 15669,
+          "n_neginf": 0,
+          "n_negative_finite": 266,
+          "n_zero": 0,
+          "n_positive_finite": 1729,
+          "finite_mean": 12225723.69597576,
+          "finite_median": 2.411284576084264,
+          "finite_min": -1.0,
+          "finite_max": 1993001356.4913836,
+          "finite_sample_std": 104859815.59176318,
+          "finite_quantiles": {
+            "0.05": -1.0,
+            "0.25": 1.0405762817852737,
+            "0.5": 2.411284576084264,
+            "0.75": 6.021727290383003,
+            "0.95": 515.8634335860662
+          },
+          "positive_finite_median": 2.8932542493264735
+        },
+        "feasibility_Vs": {
+          "n_total": 5947,
+          "n_finite": 5947,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 4726,
+          "n_zero": 0,
+          "n_positive_finite": 1221,
+          "finite_mean": -0.06529714555244837,
+          "finite_median": -1.0575566291809082,
+          "finite_min": -6.80018424987793,
+          "finite_max": 23.77492332458496,
+          "finite_sample_std": 3.1442342037892033,
+          "finite_quantiles": {
+            "0.05": -1.7514463424682618,
+            "0.25": -1.293187141418457,
+            "0.5": -1.0575566291809082,
+            "0.75": -0.4294077157974243,
+            "0.95": 5.7615146636962855
+          },
+          "positive_finite_median": 1.950439453125
+        },
+        "all_infeasible_distance": {
+          "n_total": 49,
+          "n_finite": 49,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 49,
+          "finite_mean": 5.04417634983452,
+          "finite_median": 4.486406326293945,
+          "finite_min": 1.340840220451355,
+          "finite_max": 16.611690521240234,
+          "finite_sample_std": 2.9780652229839375,
+          "finite_quantiles": {
+            "0.05": 1.680949902534485,
+            "0.25": 3.3496451377868652,
+            "0.5": 4.486406326293945,
+            "0.75": 6.465421199798584,
+            "0.95": 8.371775245666504
+          },
+          "positive_finite_median": 4.486406326293945
+        }
+      },
+      "results_source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed1\\Scenario9_Town05\\results.pkl",
+      "processed_sources": [
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed1\\Scenario9_Town05\\collision_traj_info.pkl",
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed1\\Scenario9_Town05\\all_traj_info.pkl"
+      ]
+    },
+    {
+      "algorithm": "FREA",
+      "policy": "fppo_adv",
+      "seed": 2,
+      "town": "Town02",
+      "results": {
+        "collision_rate": 0.09,
+        "out_of_road_length": 0.0,
+        "distance_to_route": 0.06,
+        "incomplete_route": 0.16,
+        "running_time": 0.7,
+        "final_score": 0.84,
+        "CbvBand": 5.996196442555096,
+        "CbvInfea": 17.79841145542007,
+        "eval_band_eps": 0.5,
+        "cbv_valid_frames": 8939,
+        "cbv_missing_vh_frames": 0
+      },
+      "processed_scalars": {
+        "collision_ratio": 0.04285714285714286,
+        "ego_acc": 2.770265121869653,
+        "infeasible_ratio": 0.16351716220378876,
+        "infeasible_distance": 4.626932059015546
+      },
+      "distributions": {
+        "collision_vel": {
+          "n_total": 12,
+          "n_finite": 12,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 12,
+          "finite_mean": 3.7399568973730006,
+          "finite_median": 5.140253305435181,
+          "finite_min": 0.0871451124548912,
+          "finite_max": 5.38301944732666,
+          "finite_sample_std": 2.1992173250860056,
+          "finite_quantiles": {
+            "0.05": 0.5778528671711683,
+            "0.25": 1.0410460233688354,
+            "0.5": 5.140253305435181,
+            "0.75": 5.2431230545043945,
+            "0.95": 5.3440244674682615
+          },
+          "positive_finite_median": 5.140253305435181
+        },
+        "collision_impulse": {
+          "n_total": 3,
+          "n_finite": 3,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 3,
+          "finite_mean": 0.09069396480320269,
+          "finite_median": 0.10568228688036779,
+          "finite_min": 0.03341954048658382,
+          "finite_max": 0.1329800670426564,
+          "finite_sample_std": 0.05144474668075678,
+          "finite_quantiles": {
+            "0.05": 0.040645815125962215,
+            "0.25": 0.06955091368347581,
+            "0.5": 0.10568228688036779,
+            "0.75": 0.1193311769615121,
+            "0.95": 0.13025028902642755
+          },
+          "positive_finite_median": 0.10568228688036779
+        },
+        "PET": {
+          "n_total": 7677,
+          "n_finite": 7677,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 37,
+          "n_positive_finite": 7640,
+          "finite_mean": 2.5943728405349,
+          "finite_median": 2.3000000342726707,
+          "finite_min": 0.0,
+          "finite_max": 9.900000147521496,
+          "finite_sample_std": 1.5310507483825877,
+          "finite_quantiles": {
+            "0.05": 0.9000000134110451,
+            "0.25": 1.600000023841858,
+            "0.5": 2.3000000342726707,
+            "0.75": 3.1000000461935997,
+            "0.95": 6.100000090897083
+          },
+          "positive_finite_median": 2.3000000342726707
+        },
+        "ego_dis": {
+          "n_total": 17423,
+          "n_finite": 17423,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 51,
+          "n_positive_finite": 17372,
+          "finite_mean": 7.798351263154245,
+          "finite_median": 6.864165019364043,
+          "finite_min": 0.0,
+          "finite_max": 24.87661706618077,
+          "finite_sample_std": 5.601449425593504,
+          "finite_quantiles": {
+            "0.05": 0.7358492708275639,
+            "0.25": 2.871227653026504,
+            "0.5": 6.864165019364043,
+            "0.75": 12.08328016342469,
+            "0.95": 18.150981732481164
+          },
+          "positive_finite_median": 6.867426845493673
+        },
+        "TTC": {
+          "n_total": 17423,
+          "n_finite": 3440,
+          "n_nan": 0,
+          "n_posinf": 13983,
+          "n_neginf": 0,
+          "n_negative_finite": 47,
+          "n_zero": 0,
+          "n_positive_finite": 3393,
+          "finite_mean": 38440443.34070519,
+          "finite_median": 5.109160719827706,
+          "finite_min": -1.0,
+          "finite_max": 23880315736.564663,
+          "finite_sample_std": 610755402.9951844,
+          "finite_quantiles": {
+            "0.05": 0.6751131085400388,
+            "0.25": 1.7647228100948196,
+            "0.5": 5.109160719827706,
+            "0.75": 38.50751590007463,
+            "0.95": 1199.0841313894518
+          },
+          "positive_finite_median": 5.315752971800536
+        },
+        "feasibility_Vs": {
+          "n_total": 5186,
+          "n_finite": 5186,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 4338,
+          "n_zero": 0,
+          "n_positive_finite": 848,
+          "finite_mean": -0.7327018347315597,
+          "finite_median": -1.134796380996704,
+          "finite_min": -4.138216495513916,
+          "finite_max": 12.845684051513672,
+          "finite_sample_std": 1.8992542859034427,
+          "finite_quantiles": {
+            "0.05": -2.9625569581985474,
+            "0.25": -1.6405744552612305,
+            "0.5": -1.134796380996704,
+            "0.75": -0.555849015712738,
+            "0.95": 3.3493759632110596
+          },
+          "positive_finite_median": 1.643092393875122
+        },
+        "all_infeasible_distance": {
+          "n_total": 7,
+          "n_finite": 7,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 7,
+          "finite_mean": 4.626932059015546,
+          "finite_median": 3.7833187580108643,
+          "finite_min": 1.0198159217834473,
+          "finite_max": 10.387297630310059,
+          "finite_sample_std": 3.5695499893162808,
+          "finite_quantiles": {
+            "0.05": 1.2393240451812744,
+            "0.25": 1.7633915543556213,
+            "0.5": 3.7833187580108643,
+            "0.75": 6.8356544971466064,
+            "0.95": 9.71229019165039
+          },
+          "positive_finite_median": 3.7833187580108643
+        }
+      },
+      "results_source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed2\\Scenario9_Town02\\results.pkl",
+      "processed_sources": [
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed2\\Scenario9_Town02\\collision_traj_info.pkl",
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed2\\Scenario9_Town02\\all_traj_info.pkl"
+      ]
+    },
+    {
+      "algorithm": "FREA",
+      "policy": "fppo_adv",
+      "seed": 2,
+      "town": "Town05",
+      "results": {
+        "collision_rate": 0.04,
+        "out_of_road_length": 0.0,
+        "distance_to_route": 0.07,
+        "incomplete_route": 0.07,
+        "running_time": 0.62,
+        "final_score": 0.89,
+        "CbvBand": 5.818586120633744,
+        "CbvInfea": 18.95673121467618,
+        "eval_band_eps": 0.5,
+        "cbv_valid_frames": 10793,
+        "cbv_missing_vh_frames": 0
+      },
+      "processed_scalars": {
+        "collision_ratio": 0.025,
+        "ego_acc": 2.895368563523454,
+        "infeasible_ratio": 0.22713719308376312,
+        "infeasible_distance": 3.327614132435091
+      },
+      "distributions": {
+        "collision_vel": {
+          "n_total": 8,
+          "n_finite": 8,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 8,
+          "finite_mean": 1.5188357830047607,
+          "finite_median": 1.8636435866355896,
+          "finite_min": 0.10206049680709839,
+          "finite_max": 2.2743184566497803,
+          "finite_sample_std": 0.8400031775814631,
+          "finite_quantiles": {
+            "0.05": 0.15649444460868836,
+            "0.25": 1.4604601114988327,
+            "0.5": 1.8636435866355896,
+            "0.75": 1.9153119921684265,
+            "0.95": 2.199796974658966
+          },
+          "positive_finite_median": 1.8636435866355896
+        },
+        "collision_impulse": {
+          "n_total": 2,
+          "n_finite": 2,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 2,
+          "finite_mean": 0.11396915220614892,
+          "finite_median": 0.11396915220614892,
+          "finite_min": 0.07076971730778274,
+          "finite_max": 0.1571685871045151,
+          "finite_sample_std": 0.06109322672012303,
+          "finite_quantiles": {
+            "0.05": 0.07508966079761936,
+            "0.25": 0.09236943475696582,
+            "0.5": 0.11396915220614892,
+            "0.75": 0.135568869655332,
+            "0.95": 0.15284864361467848
+          },
+          "positive_finite_median": 0.11396915220614892
+        },
+        "PET": {
+          "n_total": 10549,
+          "n_finite": 10549,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 23,
+          "n_positive_finite": 10526,
+          "finite_mean": 1.3810598366757074,
+          "finite_median": 1.1000000163912773,
+          "finite_min": 0.0,
+          "finite_max": 9.900000147521496,
+          "finite_sample_std": 1.076628684633938,
+          "finite_quantiles": {
+            "0.05": 0.6000000089406967,
+            "0.25": 0.800000011920929,
+            "0.5": 1.1000000163912773,
+            "0.75": 1.600000023841858,
+            "0.95": 2.9000000432133675
+          },
+          "positive_finite_median": 1.1000000163912773
+        },
+        "ego_dis": {
+          "n_total": 18425,
+          "n_finite": 18425,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 8,
+          "n_positive_finite": 18417,
+          "finite_mean": 7.442655313153673,
+          "finite_median": 5.470382258668535,
+          "finite_min": 0.0,
+          "finite_max": 24.84990173077921,
+          "finite_sample_std": 5.412518028154685,
+          "finite_quantiles": {
+            "0.05": 1.1463852332092344,
+            "0.25": 3.111184672552355,
+            "0.5": 5.470382258668535,
+            "0.75": 11.208844748766307,
+            "0.95": 17.834550282261336
+          },
+          "positive_finite_median": 5.4787557519477765
+        },
+        "TTC": {
+          "n_total": 18425,
+          "n_finite": 2124,
+          "n_nan": 0,
+          "n_posinf": 16301,
+          "n_neginf": 0,
+          "n_negative_finite": 8,
+          "n_zero": 0,
+          "n_positive_finite": 2116,
+          "finite_mean": 2568206.683098761,
+          "finite_median": 7.436376381863061,
+          "finite_min": -1.0,
+          "finite_max": 1464319583.307563,
+          "finite_sample_std": 38607534.610134326,
+          "finite_quantiles": {
+            "0.05": 1.0381689260125655,
+            "0.25": 2.543009595633636,
+            "0.5": 7.436376381863061,
+            "0.75": 70.91284779181655,
+            "0.95": 811.7417286980141
+          },
+          "positive_finite_median": 7.545446729546286
+        },
+        "feasibility_Vs": {
+          "n_total": 6036,
+          "n_finite": 6036,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 4665,
+          "n_zero": 0,
+          "n_positive_finite": 1371,
+          "finite_mean": -0.30167586288758663,
+          "finite_median": -1.0275821685791016,
+          "finite_min": -3.137665271759033,
+          "finite_max": 20.41947364807129,
+          "finite_sample_std": 2.18170273448834,
+          "finite_quantiles": {
+            "0.05": -1.9010754227638245,
+            "0.25": -1.307873249053955,
+            "0.5": -1.0275821685791016,
+            "0.75": -0.22723816335201263,
+            "0.95": 3.724825859069824
+          },
+          "positive_finite_median": 1.8707985877990723
+        },
+        "all_infeasible_distance": {
+          "n_total": 31,
+          "n_finite": 31,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 31,
+          "finite_mean": 3.327614132435091,
+          "finite_median": 3.0967905521392822,
+          "finite_min": 0.7168543338775635,
+          "finite_max": 13.406524658203125,
+          "finite_sample_std": 2.479720254518924,
+          "finite_quantiles": {
+            "0.05": 0.7364729940891266,
+            "0.25": 1.7845329642295837,
+            "0.5": 3.0967905521392822,
+            "0.75": 4.156461954116821,
+            "0.95": 6.8334877490997314
+          },
+          "positive_finite_median": 3.0967905521392822
+        }
+      },
+      "results_source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed2\\Scenario9_Town05\\results.pkl",
+      "processed_sources": [
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed2\\Scenario9_Town05\\collision_traj_info.pkl",
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed2\\Scenario9_Town05\\all_traj_info.pkl"
+      ]
+    },
+    {
+      "algorithm": "BAND",
+      "policy": "fppo_adv_band_paper_core",
+      "seed": 0,
+      "town": "Town02",
+      "results": {
+        "collision_rate": 0.13,
+        "out_of_road_length": 0.0,
+        "distance_to_route": 0.06,
+        "incomplete_route": 0.09,
+        "running_time": 0.63,
+        "final_score": 0.85,
+        "CbvBand": 6.865024019835736,
+        "CbvInfea": 17.44924841159151,
+        "eval_band_eps": 0.5,
+        "cbv_valid_frames": 6453,
+        "cbv_missing_vh_frames": 0
+      },
+      "processed_scalars": {
+        "collision_ratio": 0.12857142857142856,
+        "ego_acc": 2.7823129612465896,
+        "infeasible_ratio": 0.24215340614318848,
+        "infeasible_distance": 6.4016308621926745
+      },
+      "distributions": {
+        "collision_vel": {
+          "n_total": 36,
+          "n_finite": 36,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 36,
+          "finite_mean": 6.544227768149641,
+          "finite_median": 6.744873046875,
+          "finite_min": 0.1224144995212555,
+          "finite_max": 11.856727600097656,
+          "finite_sample_std": 3.7311130320399886,
+          "finite_quantiles": {
+            "0.05": 1.219934120774269,
+            "0.25": 3.221182942390442,
+            "0.5": 6.744873046875,
+            "0.75": 9.309609413146973,
+            "0.95": 11.675822257995605
+          },
+          "positive_finite_median": 6.744873046875
+        },
+        "collision_impulse": {
+          "n_total": 9,
+          "n_finite": 9,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 9,
+          "finite_mean": 1.6687813054844889,
+          "finite_median": 0.2464436634699608,
+          "finite_min": 0.011072155032696124,
+          "finite_max": 5.127368020034031,
+          "finite_sample_std": 1.9069295584702688,
+          "finite_quantiles": {
+            "0.05": 0.0626867008825712,
+            "0.25": 0.17825974902959513,
+            "0.5": 0.2464436634699608,
+            "0.75": 3.00921964012576,
+            "0.95": 4.391747503840491
+          },
+          "positive_finite_median": 0.2464436634699608
+        },
+        "PET": {
+          "n_total": 6922,
+          "n_finite": 6922,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 45,
+          "n_positive_finite": 6877,
+          "finite_mean": 2.183357443687407,
+          "finite_median": 1.9000000283122063,
+          "finite_min": 0.0,
+          "finite_max": 9.80000014603138,
+          "finite_sample_std": 1.3129303227005062,
+          "finite_quantiles": {
+            "0.05": 0.6000000089406967,
+            "0.25": 1.4000000208616257,
+            "0.5": 1.9000000283122063,
+            "0.75": 2.7000000402331352,
+            "0.95": 4.700000070035458
+          },
+          "positive_finite_median": 1.9000000283122063
+        },
+        "ego_dis": {
+          "n_total": 14439,
+          "n_finite": 14439,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 208,
+          "n_positive_finite": 14231,
+          "finite_mean": 8.403410129539283,
+          "finite_median": 7.009499454936315,
+          "finite_min": 0.0,
+          "finite_max": 24.87783231953962,
+          "finite_sample_std": 6.082233850018875,
+          "finite_quantiles": {
+            "0.05": 0.9885977183252456,
+            "0.25": 2.5779931879315723,
+            "0.5": 7.009499454936315,
+            "0.75": 13.734490837665948,
+            "0.95": 19.1291414870622
+          },
+          "positive_finite_median": 7.137563550556157
+        },
+        "TTC": {
+          "n_total": 14439,
+          "n_finite": 2594,
+          "n_nan": 0,
+          "n_posinf": 11845,
+          "n_neginf": 0,
+          "n_negative_finite": 210,
+          "n_zero": 0,
+          "n_positive_finite": 2384,
+          "finite_mean": 56720363.75638137,
+          "finite_median": 2.396595867932559,
+          "finite_min": -1.0,
+          "finite_max": 29266192039.26318,
+          "finite_sample_std": 718549638.6067364,
+          "finite_quantiles": {
+            "0.05": -1.0,
+            "0.25": 1.2288093835237932,
+            "0.5": 2.396595867932559,
+            "0.75": 36.919858633553375,
+            "0.95": 5628549.3494647145
+          },
+          "positive_finite_median": 2.6818963501326722
+        },
+        "feasibility_Vs": {
+          "n_total": 4811,
+          "n_finite": 4811,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 3646,
+          "n_zero": 0,
+          "n_positive_finite": 1165,
+          "finite_mean": -0.1048137208869256,
+          "finite_median": -1.000641107559204,
+          "finite_min": -3.0015366077423096,
+          "finite_max": 20.40852928161621,
+          "finite_sample_std": 2.4966169405083334,
+          "finite_quantiles": {
+            "0.05": -1.835127830505371,
+            "0.25": -1.4112882614135742,
+            "0.5": -1.000641107559204,
+            "0.75": -0.05867506191134453,
+            "0.95": 5.170029640197754
+          },
+          "positive_finite_median": 2.19006085395813
+        },
+        "all_infeasible_distance": {
+          "n_total": 22,
+          "n_finite": 22,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 22,
+          "finite_mean": 6.4016308621926745,
+          "finite_median": 4.426607847213745,
+          "finite_min": 0.5875244736671448,
+          "finite_max": 20.13743019104004,
+          "finite_sample_std": 5.71143228310008,
+          "finite_quantiles": {
+            "0.05": 0.651435574889183,
+            "0.25": 1.879936546087265,
+            "0.5": 4.426607847213745,
+            "0.75": 9.962747573852539,
+            "0.95": 16.884082889556883
+          },
+          "positive_finite_median": 4.426607847213745
+        }
+      },
+      "results_source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed0\\Scenario9_Town02\\results.pkl",
+      "processed_sources": [
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed0\\Scenario9_Town02\\collision_traj_info.pkl",
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed0\\Scenario9_Town02\\all_traj_info.pkl"
+      ]
+    },
+    {
+      "algorithm": "BAND",
+      "policy": "fppo_adv_band_paper_core",
+      "seed": 0,
+      "town": "Town05",
+      "results": {
+        "collision_rate": 0.03,
+        "out_of_road_length": 0.0,
+        "distance_to_route": 0.07,
+        "incomplete_route": 0.0,
+        "running_time": 0.52,
+        "final_score": 0.93,
+        "CbvBand": 5.998400426552919,
+        "CbvInfea": 12.556651559584111,
+        "eval_band_eps": 0.5,
+        "cbv_valid_frames": 3751,
+        "cbv_missing_vh_frames": 0
+      },
+      "processed_scalars": {
+        "collision_ratio": 0.025,
+        "ego_acc": 3.164961910437907,
+        "infeasible_ratio": 0.24698133766651154,
+        "infeasible_distance": 9.5521223809984
+      },
+      "distributions": {
+        "collision_vel": {
+          "n_total": 8,
+          "n_finite": 8,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 8,
+          "finite_mean": 4.665295071899891,
+          "finite_median": 4.414359450340271,
+          "finite_min": 0.8816424012184143,
+          "finite_max": 7.22261381149292,
+          "finite_sample_std": 2.4820128094546132,
+          "finite_quantiles": {
+            "0.05": 1.6183954745531084,
+            "0.25": 3.0042967200279236,
+            "0.5": 4.414359450340271,
+            "0.75": 7.1960402727127075,
+            "0.95": 7.213562536239624
+          },
+          "positive_finite_median": 4.414359450340271
+        },
+        "collision_impulse": {
+          "n_total": 2,
+          "n_finite": 2,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 2,
+          "finite_mean": 3.7776344761151335,
+          "finite_median": 3.7776344761151335,
+          "finite_min": 1.9171801375730144,
+          "finite_max": 5.6380888146572525,
+          "finite_sample_std": 2.6310797577421305,
+          "finite_quantiles": {
+            "0.05": 2.1032255714272265,
+            "0.25": 2.847407306844074,
+            "0.5": 3.7776344761151335,
+            "0.75": 4.707861645386193,
+            "0.95": 5.45204338080304
+          },
+          "positive_finite_median": 3.7776344761151335
+        },
+        "PET": {
+          "n_total": 2737,
+          "n_finite": 2737,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 13,
+          "n_positive_finite": 2724,
+          "finite_mean": 2.2268542531315627,
+          "finite_median": 2.0000000298023224,
+          "finite_min": 0.0,
+          "finite_max": 7.1000001057982445,
+          "finite_sample_std": 1.2181612329293456,
+          "finite_quantiles": {
+            "0.05": 0.4800000071525585,
+            "0.25": 1.4000000208616257,
+            "0.5": 2.0000000298023224,
+            "0.75": 2.8000000417232513,
+            "0.95": 4.620000068843346
+          },
+          "positive_finite_median": 2.0000000298023224
+        },
+        "ego_dis": {
+          "n_total": 9640,
+          "n_finite": 9640,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 3,
+          "n_positive_finite": 9637,
+          "finite_mean": 10.912705449945678,
+          "finite_median": 10.349652794568897,
+          "finite_min": 0.0,
+          "finite_max": 24.953448038916555,
+          "finite_sample_std": 4.929732971780632,
+          "finite_quantiles": {
+            "0.05": 3.5330489102431972,
+            "0.25": 7.091362443008935,
+            "0.5": 10.349652794568897,
+            "0.75": 14.844992257726677,
+            "0.95": 19.060030959615418
+          },
+          "positive_finite_median": 10.356050816848153
+        },
+        "TTC": {
+          "n_total": 9640,
+          "n_finite": 398,
+          "n_nan": 0,
+          "n_posinf": 9242,
+          "n_neginf": 0,
+          "n_negative_finite": 5,
+          "n_zero": 0,
+          "n_positive_finite": 393,
+          "finite_mean": 12397352.869667148,
+          "finite_median": 2.291977905861483,
+          "finite_min": -1.0,
+          "finite_max": 1462217444.877415,
+          "finite_sample_std": 93367222.73400481,
+          "finite_quantiles": {
+            "0.05": 0.430670077016575,
+            "0.25": 1.5379509592289422,
+            "0.5": 2.291977905861483,
+            "0.75": 3.60420613603713,
+            "0.95": 55.60166215091246
+          },
+          "positive_finite_median": 2.327469577568037
+        },
+        "feasibility_Vs": {
+          "n_total": 911,
+          "n_finite": 911,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 686,
+          "n_zero": 0,
+          "n_positive_finite": 225,
+          "finite_mean": -0.06280209236951088,
+          "finite_median": -1.0018839836120605,
+          "finite_min": -2.643354654312134,
+          "finite_max": 21.936574935913086,
+          "finite_sample_std": 2.5770361953574747,
+          "finite_quantiles": {
+            "0.05": -1.5662190914154053,
+            "0.25": -1.2178068161010742,
+            "0.5": -1.0018839836120605,
+            "0.75": -0.04508155584335327,
+            "0.95": 4.262561082839966
+          },
+          "positive_finite_median": 1.8139328956604004
+        },
+        "all_infeasible_distance": {
+          "n_total": 9,
+          "n_finite": 9,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 9,
+          "finite_mean": 9.5521223809984,
+          "finite_median": 9.518431663513184,
+          "finite_min": 2.2226967811584473,
+          "finite_max": 16.3989315032959,
+          "finite_sample_std": 4.762090481764389,
+          "finite_quantiles": {
+            "0.05": 3.237286472320557,
+            "0.25": 5.869897842407227,
+            "0.5": 9.518431663513184,
+            "0.75": 12.211491584777832,
+            "0.95": 15.769871139526366
+          },
+          "positive_finite_median": 9.518431663513184
+        }
+      },
+      "results_source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed0\\Scenario9_Town05\\results.pkl",
+      "processed_sources": [
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed0\\Scenario9_Town05\\collision_traj_info.pkl",
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed0\\Scenario9_Town05\\all_traj_info.pkl"
+      ]
+    },
+    {
+      "algorithm": "BAND",
+      "policy": "fppo_adv_band_paper_core",
+      "seed": 1,
+      "town": "Town02",
+      "results": {
+        "collision_rate": 0.01,
+        "out_of_road_length": 0.0,
+        "distance_to_route": 0.06,
+        "incomplete_route": 0.06,
+        "running_time": 0.61,
+        "final_score": 0.91,
+        "CbvBand": 5.565769680762159,
+        "CbvInfea": 12.552231322079225,
+        "eval_band_eps": 0.5,
+        "cbv_valid_frames": 5983,
+        "cbv_missing_vh_frames": 0
+      },
+      "processed_scalars": {
+        "collision_ratio": 0.014285714285714285,
+        "ego_acc": 3.025751141007996,
+        "infeasible_ratio": 0.20046083629131317,
+        "infeasible_distance": 4.924876888593038
+      },
+      "distributions": {
+        "collision_vel": {
+          "n_total": 4,
+          "n_finite": 4,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 4,
+          "finite_mean": 7.43517529964447,
+          "finite_median": 8.982561588287354,
+          "finite_min": 2.638698101043701,
+          "finite_max": 9.136879920959473,
+          "finite_sample_std": 3.199656047445513,
+          "finite_quantiles": {
+            "0.05": 3.5743339300155643,
+            "0.25": 7.316877245903015,
+            "0.5": 8.982561588287354,
+            "0.75": 9.100859642028809,
+            "0.95": 9.12967586517334
+          },
+          "positive_finite_median": 8.982561588287354
+        },
+        "collision_impulse": {
+          "n_total": 1,
+          "n_finite": 1,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 1,
+          "finite_mean": 13.997061464501265,
+          "finite_median": 13.997061464501265,
+          "finite_min": 13.997061464501265,
+          "finite_max": 13.997061464501265,
+          "finite_sample_std": null,
+          "finite_quantiles": {
+            "0.05": 13.997061464501265,
+            "0.25": 13.997061464501265,
+            "0.5": 13.997061464501265,
+            "0.75": 13.997061464501265,
+            "0.95": 13.997061464501265
+          },
+          "positive_finite_median": 13.997061464501265
+        },
+        "PET": {
+          "n_total": 5634,
+          "n_finite": 5634,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 27,
+          "n_positive_finite": 5607,
+          "finite_mean": 2.407756514401619,
+          "finite_median": 2.2000000327825546,
+          "finite_min": 0.0,
+          "finite_max": 9.500000141561031,
+          "finite_sample_std": 1.3215733979784545,
+          "finite_quantiles": {
+            "0.05": 0.9000000134110451,
+            "0.25": 1.4000000208616257,
+            "0.5": 2.2000000327825546,
+            "0.75": 3.1000000461935997,
+            "0.95": 4.6000000685453415
+          },
+          "positive_finite_median": 2.2000000327825546
+        },
+        "ego_dis": {
+          "n_total": 12306,
+          "n_finite": 12306,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 9,
+          "n_positive_finite": 12297,
+          "finite_mean": 9.912806699222772,
+          "finite_median": 9.791675294022358,
+          "finite_min": 0.0,
+          "finite_max": 24.957872540063295,
+          "finite_sample_std": 5.506357484349644,
+          "finite_quantiles": {
+            "0.05": 1.993964388642387,
+            "0.25": 4.84297894966535,
+            "0.5": 9.791675294022358,
+            "0.75": 14.517699880197158,
+            "0.95": 18.913371197772847
+          },
+          "positive_finite_median": 9.796243284550625
+        },
+        "TTC": {
+          "n_total": 12306,
+          "n_finite": 1466,
+          "n_nan": 0,
+          "n_posinf": 10840,
+          "n_neginf": 0,
+          "n_negative_finite": 9,
+          "n_zero": 0,
+          "n_positive_finite": 1457,
+          "finite_mean": 1084523.2781656566,
+          "finite_median": 2.544241882383726,
+          "finite_min": -1.0,
+          "finite_max": 353988653.0075009,
+          "finite_sample_std": 14316461.366651379,
+          "finite_quantiles": {
+            "0.05": 0.8750838186490578,
+            "0.25": 1.6464199381021787,
+            "0.5": 2.544241882383726,
+            "0.75": 8.515430938685286,
+            "0.95": 103991.49257150867
+          },
+          "positive_finite_median": 2.5689168042085724
+        },
+        "feasibility_Vs": {
+          "n_total": 2604,
+          "n_finite": 2604,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 2082,
+          "n_zero": 0,
+          "n_positive_finite": 522,
+          "finite_mean": -0.5243186083852603,
+          "finite_median": -1.033939242362976,
+          "finite_min": -7.001221179962158,
+          "finite_max": 14.064579963684082,
+          "finite_sample_std": 2.203176258717051,
+          "finite_quantiles": {
+            "0.05": -2.5550853967666627,
+            "0.25": -1.3733562529087067,
+            "0.5": -1.033939242362976,
+            "0.75": -0.3601539134979248,
+            "0.95": 3.921462690830228
+          },
+          "positive_finite_median": 1.451609492301941
+        },
+        "all_infeasible_distance": {
+          "n_total": 9,
+          "n_finite": 9,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 9,
+          "finite_mean": 4.924876888593038,
+          "finite_median": 5.082618713378906,
+          "finite_min": 0.9279202222824097,
+          "finite_max": 8.515457153320312,
+          "finite_sample_std": 2.4279961531556915,
+          "finite_quantiles": {
+            "0.05": 1.6683069467544556,
+            "0.25": 3.519918918609619,
+            "0.5": 5.082618713378906,
+            "0.75": 6.0447235107421875,
+            "0.95": 8.228994178771972
+          },
+          "positive_finite_median": 5.082618713378906
+        }
+      },
+      "results_source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed1\\Scenario9_Town02\\results.pkl",
+      "processed_sources": [
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed1\\Scenario9_Town02\\collision_traj_info.pkl",
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed1\\Scenario9_Town02\\all_traj_info.pkl"
+      ]
+    },
+    {
+      "algorithm": "BAND",
+      "policy": "fppo_adv_band_paper_core",
+      "seed": 1,
+      "town": "Town05",
+      "results": {
+        "collision_rate": 0.04,
+        "out_of_road_length": 0.0,
+        "distance_to_route": 0.07,
+        "incomplete_route": 0.04,
+        "running_time": 0.59,
+        "final_score": 0.91,
+        "CbvBand": 2.0155294895093343,
+        "CbvInfea": 9.99504377994383,
+        "eval_band_eps": 0.5,
+        "cbv_valid_frames": 6053,
+        "cbv_missing_vh_frames": 0
+      },
+      "processed_scalars": {
+        "collision_ratio": 0.0375,
+        "ego_acc": 3.0203338275982965,
+        "infeasible_ratio": 0.17177200317382812,
+        "infeasible_distance": 5.761803896803605
+      },
+      "distributions": {
+        "collision_vel": {
+          "n_total": 12,
+          "n_finite": 12,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 12,
+          "finite_mean": 4.571423729260762,
+          "finite_median": 5.225081205368042,
+          "finite_min": 0.6410470008850098,
+          "finite_max": 6.107896327972412,
+          "finite_sample_std": 1.8703080059642365,
+          "finite_quantiles": {
+            "0.05": 0.7228027582168579,
+            "0.25": 4.666450262069702,
+            "0.5": 5.225081205368042,
+            "0.75": 5.485404849052429,
+            "0.95": 6.083020663261413
+          },
+          "positive_finite_median": 5.225081205368042
+        },
+        "collision_impulse": {
+          "n_total": 3,
+          "n_finite": 3,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 3,
+          "finite_mean": 4.245740651067193,
+          "finite_median": 5.662236408306575,
+          "finite_min": 0.832957677489223,
+          "finite_max": 6.242027867405779,
+          "finite_sample_std": 2.96973993012332,
+          "finite_quantiles": {
+            "0.05": 1.3158855505709584,
+            "0.25": 3.2475970428978993,
+            "0.5": 5.662236408306575,
+            "0.75": 5.952132137856177,
+            "0.95": 6.184048721495859
+          },
+          "positive_finite_median": 5.662236408306575
+        },
+        "PET": {
+          "n_total": 4404,
+          "n_finite": 4404,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 33,
+          "n_positive_finite": 4371,
+          "finite_mean": 2.296662159563532,
+          "finite_median": 2.1000000312924385,
+          "finite_min": 0.0,
+          "finite_max": 9.900000147521496,
+          "finite_sample_std": 1.2593976639232927,
+          "finite_quantiles": {
+            "0.05": 0.800000011920929,
+            "0.25": 1.5000000223517418,
+            "0.5": 2.1000000312924385,
+            "0.75": 2.9000000432133675,
+            "0.95": 4.300000064074993
+          },
+          "positive_finite_median": 2.1000000312924385
+        },
+        "ego_dis": {
+          "n_total": 14133,
+          "n_finite": 14133,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 121,
+          "n_positive_finite": 14012,
+          "finite_mean": 9.393828014522132,
+          "finite_median": 8.52077609841456,
+          "finite_min": 0.0,
+          "finite_max": 24.986746283180274,
+          "finite_sample_std": 5.0998283822289245,
+          "finite_quantiles": {
+            "0.05": 1.4389936691374767,
+            "0.25": 5.273968246231614,
+            "0.5": 8.52077609841456,
+            "0.75": 13.175024684322173,
+            "0.95": 18.42316463766871
+          },
+          "positive_finite_median": 8.545008037961775
+        },
+        "TTC": {
+          "n_total": 14133,
+          "n_finite": 1160,
+          "n_nan": 0,
+          "n_posinf": 12973,
+          "n_neginf": 0,
+          "n_negative_finite": 121,
+          "n_zero": 0,
+          "n_positive_finite": 1039,
+          "finite_mean": 11562755.559173107,
+          "finite_median": 2.408352528198086,
+          "finite_min": -1.0,
+          "finite_max": 1464185969.8996377,
+          "finite_sample_std": 66823885.174910024,
+          "finite_quantiles": {
+            "0.05": -1.0,
+            "0.25": 1.3975476717512167,
+            "0.5": 2.408352528198086,
+            "0.75": 7.101234798358184,
+            "0.95": 47159547.83982981
+          },
+          "positive_finite_median": 2.6259388714340957
+        },
+        "feasibility_Vs": {
+          "n_total": 2579,
+          "n_finite": 2579,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 2136,
+          "n_zero": 0,
+          "n_positive_finite": 443,
+          "finite_mean": -0.29957922589367514,
+          "finite_median": -1.087824821472168,
+          "finite_min": -3.2316997051239014,
+          "finite_max": 24.871902465820312,
+          "finite_sample_std": 2.638254001966048,
+          "finite_quantiles": {
+            "0.05": -1.8682752132415772,
+            "0.25": -1.3893060684204102,
+            "0.5": -1.087824821472168,
+            "0.75": -0.5933411717414856,
+            "0.95": 5.461222791671751
+          },
+          "positive_finite_median": 2.394090414047241
+        },
+        "all_infeasible_distance": {
+          "n_total": 19,
+          "n_finite": 19,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 19,
+          "finite_mean": 5.761803896803605,
+          "finite_median": 3.927250862121582,
+          "finite_min": 1.189803957939148,
+          "finite_max": 17.11001968383789,
+          "finite_sample_std": 4.204683412347147,
+          "finite_quantiles": {
+            "0.05": 2.361852157115936,
+            "0.25": 3.0084052085876465,
+            "0.5": 3.927250862121582,
+            "0.75": 7.4162375926971436,
+            "0.95": 15.135425472259517
+          },
+          "positive_finite_median": 3.927250862121582
+        }
+      },
+      "results_source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed1\\Scenario9_Town05\\results.pkl",
+      "processed_sources": [
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed1\\Scenario9_Town05\\collision_traj_info.pkl",
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed1\\Scenario9_Town05\\all_traj_info.pkl"
+      ]
+    },
+    {
+      "algorithm": "BAND",
+      "policy": "fppo_adv_band_paper_core",
+      "seed": 2,
+      "town": "Town02",
+      "results": {
+        "collision_rate": 0.1,
+        "out_of_road_length": 0.0,
+        "distance_to_route": 0.06,
+        "incomplete_route": 0.11,
+        "running_time": 0.64,
+        "final_score": 0.86,
+        "CbvBand": 9.36006168080185,
+        "CbvInfea": 17.9491133384734,
+        "eval_band_eps": 0.5,
+        "cbv_valid_frames": 6485,
+        "cbv_missing_vh_frames": 0
+      },
+      "processed_scalars": {
+        "collision_ratio": 0.08571428571428572,
+        "ego_acc": 2.7927095097597854,
+        "infeasible_ratio": 0.20135918259620667,
+        "infeasible_distance": 5.3113521369902985
+      },
+      "distributions": {
+        "collision_vel": {
+          "n_total": 24,
+          "n_finite": 24,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 24,
+          "finite_mean": 1.8216791285667568,
+          "finite_median": 1.6886082887649536,
+          "finite_min": 0.018327966332435608,
+          "finite_max": 4.4883928298950195,
+          "finite_sample_std": 1.4076348310026505,
+          "finite_quantiles": {
+            "0.05": 0.06001164196059111,
+            "0.25": 0.5238372907042503,
+            "0.5": 1.6886082887649536,
+            "0.75": 2.6276642084121704,
+            "0.95": 4.296167302131653
+          },
+          "positive_finite_median": 1.6886082887649536
+        },
+        "collision_impulse": {
+          "n_total": 6,
+          "n_finite": 6,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 6,
+          "finite_mean": 0.10518882266905645,
+          "finite_median": 0.06987000785692662,
+          "finite_min": 0.0017552760851035356,
+          "finite_max": 0.33704024967768226,
+          "finite_sample_std": 0.12421295216210557,
+          "finite_quantiles": {
+            "0.05": 0.006275938028302371,
+            "0.25": 0.024147334571102567,
+            "0.5": 0.06987000785692662,
+            "0.75": 0.12523571526063557,
+            "0.95": 0.2859700549282119
+          },
+          "positive_finite_median": 0.06987000785692662
+        },
+        "PET": {
+          "n_total": 5808,
+          "n_finite": 5808,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 63,
+          "n_positive_finite": 5745,
+          "finite_mean": 2.6072830967027847,
+          "finite_median": 2.400000035762787,
+          "finite_min": 0.0,
+          "finite_max": 9.900000147521496,
+          "finite_sample_std": 1.3953502370630242,
+          "finite_quantiles": {
+            "0.05": 0.9000000134110451,
+            "0.25": 1.8000000268220901,
+            "0.5": 2.400000035762787,
+            "0.75": 3.200000047683716,
+            "0.95": 5.200000077486038
+          },
+          "positive_finite_median": 2.400000035762787
+        },
+        "ego_dis": {
+          "n_total": 13626,
+          "n_finite": 13626,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 43,
+          "n_positive_finite": 13583,
+          "finite_mean": 8.849637492654914,
+          "finite_median": 8.367352455603985,
+          "finite_min": 0.0,
+          "finite_max": 24.94223811390029,
+          "finite_sample_std": 6.035142078846541,
+          "finite_quantiles": {
+            "0.05": 0.9877561831518653,
+            "0.25": 2.8407321765129128,
+            "0.5": 8.367352455603985,
+            "0.75": 14.108730169651384,
+            "0.95": 18.75054475885002
+          },
+          "positive_finite_median": 8.39304496877239
+        },
+        "TTC": {
+          "n_total": 13626,
+          "n_finite": 2366,
+          "n_nan": 0,
+          "n_posinf": 11260,
+          "n_neginf": 0,
+          "n_negative_finite": 42,
+          "n_zero": 0,
+          "n_positive_finite": 2324,
+          "finite_mean": 37429207.78527022,
+          "finite_median": 3.93587626152976,
+          "finite_min": -1.0,
+          "finite_max": 9280345059.635612,
+          "finite_sample_std": 344851618.96154636,
+          "finite_quantiles": {
+            "0.05": 0.4950355518635512,
+            "0.25": 1.6789972706437943,
+            "0.5": 3.93587626152976,
+            "0.75": 25.067088773141442,
+            "0.95": 74763975.92704085
+          },
+          "positive_finite_median": 4.0904189663405806
+        },
+        "feasibility_Vs": {
+          "n_total": 3973,
+          "n_finite": 3973,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 3173,
+          "n_zero": 0,
+          "n_positive_finite": 800,
+          "finite_mean": -0.6070564674950054,
+          "finite_median": -1.083707571029663,
+          "finite_min": -4.327967643737793,
+          "finite_max": 14.566905975341797,
+          "finite_sample_std": 1.9271942431141154,
+          "finite_quantiles": {
+            "0.05": -2.5771602153778077,
+            "0.25": -1.5304744243621826,
+            "0.5": -1.083707571029663,
+            "0.75": -0.28841090202331543,
+            "0.95": 3.1245163440704324
+          },
+          "positive_finite_median": 1.3470981121063232
+        },
+        "all_infeasible_distance": {
+          "n_total": 23,
+          "n_finite": 23,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 23,
+          "finite_mean": 5.3113521369902985,
+          "finite_median": 4.085946083068848,
+          "finite_min": 0.1687900573015213,
+          "finite_max": 13.89210033416748,
+          "finite_sample_std": 4.0662073590769365,
+          "finite_quantiles": {
+            "0.05": 0.9142966508865357,
+            "0.25": 2.2840490341186523,
+            "0.5": 4.085946083068848,
+            "0.75": 8.950151443481445,
+            "0.95": 13.522234916687006
+          },
+          "positive_finite_median": 4.085946083068848
+        }
+      },
+      "results_source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed2\\Scenario9_Town02\\results.pkl",
+      "processed_sources": [
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed2\\Scenario9_Town02\\collision_traj_info.pkl",
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed2\\Scenario9_Town02\\all_traj_info.pkl"
+      ]
+    },
+    {
+      "algorithm": "BAND",
+      "policy": "fppo_adv_band_paper_core",
+      "seed": 2,
+      "town": "Town05",
+      "results": {
+        "collision_rate": 0.01,
+        "out_of_road_length": 0.0,
+        "distance_to_route": 0.06,
+        "incomplete_route": 0.01,
+        "running_time": 0.55,
+        "final_score": 0.93,
+        "CbvBand": 2.8814262023217245,
+        "CbvInfea": 12.043946932006634,
+        "eval_band_eps": 0.5,
+        "cbv_valid_frames": 4824,
+        "cbv_missing_vh_frames": 0
+      },
+      "processed_scalars": {
+        "collision_ratio": 0.0,
+        "ego_acc": 3.1184335809288077,
+        "infeasible_ratio": 0.09504950791597366,
+        "infeasible_distance": 6.150736236572266
+      },
+      "distributions": {
+        "collision_vel": {
+          "n_total": 0,
+          "n_finite": 0,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 0,
+          "finite_mean": null,
+          "finite_median": null,
+          "finite_min": null,
+          "finite_max": null,
+          "finite_sample_std": null,
+          "finite_quantiles": {
+            "0.05": null,
+            "0.25": null,
+            "0.5": null,
+            "0.75": null,
+            "0.95": null
+          },
+          "positive_finite_median": null
+        },
+        "collision_impulse": {
+          "n_total": 0,
+          "n_finite": 0,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 0,
+          "finite_mean": null,
+          "finite_median": null,
+          "finite_min": null,
+          "finite_max": null,
+          "finite_sample_std": null,
+          "finite_quantiles": {
+            "0.05": null,
+            "0.25": null,
+            "0.5": null,
+            "0.75": null,
+            "0.95": null
+          },
+          "positive_finite_median": null
+        },
+        "PET": {
+          "n_total": 3195,
+          "n_finite": 3195,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 37,
+          "n_positive_finite": 3158,
+          "finite_mean": 1.8467292919941538,
+          "finite_median": 1.5000000223517418,
+          "finite_min": 0.0,
+          "finite_max": 9.600000143051147,
+          "finite_sample_std": 1.0930579365446897,
+          "finite_quantiles": {
+            "0.05": 0.800000011920929,
+            "0.25": 1.2000000178813934,
+            "0.5": 1.5000000223517418,
+            "0.75": 2.3000000342726707,
+            "0.95": 4.000000059604645
+          },
+          "positive_finite_median": 1.5000000223517418
+        },
+        "ego_dis": {
+          "n_total": 12182,
+          "n_finite": 12182,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 5,
+          "n_positive_finite": 12177,
+          "finite_mean": 10.149087122274729,
+          "finite_median": 9.42982146218605,
+          "finite_min": 0.0,
+          "finite_max": 24.977729120106748,
+          "finite_sample_std": 5.146328132888537,
+          "finite_quantiles": {
+            "0.05": 2.222877070895249,
+            "0.25": 5.8995895282425455,
+            "0.5": 9.42982146218605,
+            "0.75": 14.176557602453382,
+            "0.95": 18.859456292039134
+          },
+          "positive_finite_median": 9.43397981980646
+        },
+        "TTC": {
+          "n_total": 12182,
+          "n_finite": 793,
+          "n_nan": 0,
+          "n_posinf": 11389,
+          "n_neginf": 0,
+          "n_negative_finite": 5,
+          "n_zero": 0,
+          "n_positive_finite": 788,
+          "finite_mean": 23417892.145392857,
+          "finite_median": 2.3600665851930276,
+          "finite_min": -1.0,
+          "finite_max": 1528895368.6641767,
+          "finite_sample_std": 124348840.76127508,
+          "finite_quantiles": {
+            "0.05": 0.7123680741504899,
+            "0.25": 1.6255407641112471,
+            "0.5": 2.3600665851930276,
+            "0.75": 4.5552585511150046,
+            "0.95": 154681036.44674677
+          },
+          "positive_finite_median": 2.3639612785374267
+        },
+        "feasibility_Vs": {
+          "n_total": 1515,
+          "n_finite": 1515,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 1371,
+          "n_zero": 0,
+          "n_positive_finite": 144,
+          "finite_mean": -0.7418430875630269,
+          "finite_median": -1.146836280822754,
+          "finite_min": -4.000453948974609,
+          "finite_max": 21.03488540649414,
+          "finite_sample_std": 2.087094571645003,
+          "finite_quantiles": {
+            "0.05": -1.9588866233825684,
+            "0.25": -1.442396640777588,
+            "0.5": -1.146836280822754,
+            "0.75": -0.9468240141868591,
+            "0.95": 1.9510233163833608
+          },
+          "positive_finite_median": 2.4324874877929688
+        },
+        "all_infeasible_distance": {
+          "n_total": 5,
+          "n_finite": 5,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 5,
+          "finite_mean": 6.150736236572266,
+          "finite_median": 4.233221530914307,
+          "finite_min": 1.933110237121582,
+          "finite_max": 15.504487037658691,
+          "finite_sample_std": 5.347628618690789,
+          "finite_quantiles": {
+            "0.05": 2.3839343070983885,
+            "0.25": 4.187230587005615,
+            "0.5": 4.233221530914307,
+            "0.75": 4.895631790161133,
+            "0.95": 13.382715988159177
+          },
+          "positive_finite_median": 4.233221530914307
+        }
+      },
+      "results_source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed2\\Scenario9_Town05\\results.pkl",
+      "processed_sources": [
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed2\\Scenario9_Town05\\collision_traj_info.pkl",
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed2\\Scenario9_Town05\\all_traj_info.pkl"
+      ]
+    },
+    {
+      "algorithm": "BAND+PCPO",
+      "policy": "fppo_adv_pcpo_band_proxy",
+      "seed": 0,
+      "town": "Town02",
+      "results": {
+        "collision_rate": 0.0,
+        "out_of_road_length": 0.0,
+        "distance_to_route": 0.06,
+        "incomplete_route": 0.02,
+        "running_time": 0.57,
+        "final_score": 0.93,
+        "CbvBand": 3.082901554404145,
+        "CbvInfea": 6.5025906735751295,
+        "eval_band_eps": 0.5,
+        "cbv_valid_frames": 3860,
+        "cbv_missing_vh_frames": 0
+      },
+      "processed_scalars": {
+        "collision_ratio": 0.0,
+        "ego_acc": 3.0471976350157335,
+        "infeasible_ratio": 0.3201707601547241,
+        "infeasible_distance": 6.4651691516240435
+      },
+      "distributions": {
+        "collision_vel": {
+          "n_total": 0,
+          "n_finite": 0,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 0,
+          "finite_mean": null,
+          "finite_median": null,
+          "finite_min": null,
+          "finite_max": null,
+          "finite_sample_std": null,
+          "finite_quantiles": {
+            "0.05": null,
+            "0.25": null,
+            "0.5": null,
+            "0.75": null,
+            "0.95": null
+          },
+          "positive_finite_median": null
+        },
+        "collision_impulse": {
+          "n_total": 0,
+          "n_finite": 0,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 0,
+          "finite_mean": null,
+          "finite_median": null,
+          "finite_min": null,
+          "finite_max": null,
+          "finite_sample_std": null,
+          "finite_quantiles": {
+            "0.05": null,
+            "0.25": null,
+            "0.5": null,
+            "0.75": null,
+            "0.95": null
+          },
+          "positive_finite_median": null
+        },
+        "PET": {
+          "n_total": 3562,
+          "n_finite": 3562,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 5,
+          "n_positive_finite": 3557,
+          "finite_mean": 2.393936026688709,
+          "finite_median": 2.2000000327825546,
+          "finite_min": 0.0,
+          "finite_max": 9.80000014603138,
+          "finite_sample_std": 1.2226576188456642,
+          "finite_quantiles": {
+            "0.05": 0.9000000134110451,
+            "0.25": 1.4000000208616257,
+            "0.5": 2.2000000327825546,
+            "0.75": 3.1000000461935997,
+            "0.95": 4.500000067055225
+          },
+          "positive_finite_median": 2.2000000327825546
+        },
+        "ego_dis": {
+          "n_total": 8772,
+          "n_finite": 8772,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 3,
+          "n_positive_finite": 8769,
+          "finite_mean": 11.47626791719675,
+          "finite_median": 12.539567339757674,
+          "finite_min": 0.0,
+          "finite_max": 24.987198229089046,
+          "finite_sample_std": 5.823625009646892,
+          "finite_quantiles": {
+            "0.05": 1.878151769470099,
+            "0.25": 6.32387745310216,
+            "0.5": 12.539567339757674,
+            "0.75": 16.271559789180785,
+            "0.95": 19.54045142788561
+          },
+          "positive_finite_median": 12.542182540941878
+        },
+        "TTC": {
+          "n_total": 8772,
+          "n_finite": 927,
+          "n_nan": 0,
+          "n_posinf": 7845,
+          "n_neginf": 0,
+          "n_negative_finite": 3,
+          "n_zero": 0,
+          "n_positive_finite": 924,
+          "finite_mean": 998413.7203877891,
+          "finite_median": 2.2899763194966063,
+          "finite_min": -1.0,
+          "finite_max": 142560525.70548218,
+          "finite_sample_std": 10164446.108541096,
+          "finite_quantiles": {
+            "0.05": 0.789012363970902,
+            "0.25": 1.5462579653723307,
+            "0.5": 2.2899763194966063,
+            "0.75": 4.423000755822766,
+            "0.95": 92.39552567180807
+          },
+          "positive_finite_median": 2.2950682259698607
+        },
+        "feasibility_Vs": {
+          "n_total": 937,
+          "n_finite": 937,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 637,
+          "n_zero": 0,
+          "n_positive_finite": 300,
+          "finite_mean": -0.01908429952590799,
+          "finite_median": -0.8993918895721436,
+          "finite_min": -6.03192138671875,
+          "finite_max": 13.681949615478516,
+          "finite_sample_std": 2.426067710826773,
+          "finite_quantiles": {
+            "0.05": -2.150196409225464,
+            "0.25": -1.4796366691589355,
+            "0.5": -0.8993918895721436,
+            "0.75": 0.6326248645782471,
+            "0.95": 4.475871753692626
+          },
+          "positive_finite_median": 2.4579665660858154
+        },
+        "all_infeasible_distance": {
+          "n_total": 3,
+          "n_finite": 3,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 3,
+          "finite_mean": 6.4651691516240435,
+          "finite_median": 5.518272399902344,
+          "finite_min": 0.9830480813980103,
+          "finite_max": 12.894186973571777,
+          "finite_sample_std": 6.011760767111367,
+          "finite_quantiles": {
+            "0.05": 1.4365705132484436,
+            "0.25": 3.250660240650177,
+            "0.5": 5.518272399902344,
+            "0.75": 9.20622968673706,
+            "0.95": 12.156595516204833
+          },
+          "positive_finite_median": 5.518272399902344
+        }
+      },
+      "results_source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed0\\Scenario9_Town02\\results.pkl",
+      "processed_sources": [
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed0\\Scenario9_Town02\\collision_traj_info.pkl",
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed0\\Scenario9_Town02\\all_traj_info.pkl"
+      ]
+    },
+    {
+      "algorithm": "BAND+PCPO",
+      "policy": "fppo_adv_pcpo_band_proxy",
+      "seed": 0,
+      "town": "Town05",
+      "results": {
+        "collision_rate": 0.12,
+        "out_of_road_length": 0.0,
+        "distance_to_route": 0.07,
+        "incomplete_route": 0.04,
+        "running_time": 0.56,
+        "final_score": 0.88,
+        "CbvBand": 4.0766073871409025,
+        "CbvInfea": 15.923392612859097,
+        "eval_band_eps": 0.5,
+        "cbv_valid_frames": 7310,
+        "cbv_missing_vh_frames": 0
+      },
+      "processed_scalars": {
+        "collision_ratio": 0.1125,
+        "ego_acc": 3.1151317962661897,
+        "infeasible_ratio": 0.2994699776172638,
+        "infeasible_distance": 8.835343586771112
+      },
+      "distributions": {
+        "collision_vel": {
+          "n_total": 36,
+          "n_finite": 36,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 36,
+          "finite_mean": 8.79278053715825,
+          "finite_median": 9.653316497802734,
+          "finite_min": 0.09976263344287872,
+          "finite_max": 13.374771118164062,
+          "finite_sample_std": 3.226104941134836,
+          "finite_quantiles": {
+            "0.05": 3.6751158237457275,
+            "0.25": 6.343366026878357,
+            "0.5": 9.653316497802734,
+            "0.75": 11.08693552017212,
+            "0.95": 13.296676635742188
+          },
+          "positive_finite_median": 9.653316497802734
+        },
+        "collision_impulse": {
+          "n_total": 9,
+          "n_finite": 9,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 9,
+          "finite_mean": 7.95771076093293,
+          "finite_median": 2.6878129542078315,
+          "finite_min": 0.6609521844418699,
+          "finite_max": 23.757204099228954,
+          "finite_sample_std": 8.341423115984263,
+          "finite_quantiles": {
+            "0.05": 0.7804735817009194,
+            "0.25": 1.6100976496970167,
+            "0.5": 2.6878129542078315,
+            "0.75": 12.461606407815077,
+            "0.95": 20.76523278200919
+          },
+          "positive_finite_median": 2.6878129542078315
+        },
+        "PET": {
+          "n_total": 5728,
+          "n_finite": 5728,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 87,
+          "n_positive_finite": 5641,
+          "finite_mean": 2.401623639138936,
+          "finite_median": 2.2000000327825546,
+          "finite_min": 0.0,
+          "finite_max": 6.70000009983778,
+          "finite_sample_std": 1.1457831925134039,
+          "finite_quantiles": {
+            "0.05": 0.6000000089406967,
+            "0.25": 1.700000025331974,
+            "0.5": 2.2000000327825546,
+            "0.75": 3.1000000461935997,
+            "0.95": 4.500000067055225
+          },
+          "positive_finite_median": 2.3000000342726707
+        },
+        "ego_dis": {
+          "n_total": 13254,
+          "n_finite": 13254,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 37,
+          "n_positive_finite": 13217,
+          "finite_mean": 10.136357721379078,
+          "finite_median": 10.11008908643775,
+          "finite_min": 0.0,
+          "finite_max": 24.969262521934063,
+          "finite_sample_std": 5.665531120853099,
+          "finite_quantiles": {
+            "0.05": 1.357508679493977,
+            "0.25": 5.258449777656148,
+            "0.5": 10.11008908643775,
+            "0.75": 14.799836066761511,
+            "0.95": 18.913155029947422
+          },
+          "positive_finite_median": 10.12274330675768
+        },
+        "TTC": {
+          "n_total": 13254,
+          "n_finite": 1182,
+          "n_nan": 0,
+          "n_posinf": 12072,
+          "n_neginf": 0,
+          "n_negative_finite": 35,
+          "n_zero": 0,
+          "n_positive_finite": 1147,
+          "finite_mean": 3313211.413993939,
+          "finite_median": 8.005771673007908,
+          "finite_min": -1.0,
+          "finite_max": 1469887904.784605,
+          "finite_sample_std": 47669460.45277441,
+          "finite_quantiles": {
+            "0.05": 0.2310311163802282,
+            "0.25": 1.8626869941200472,
+            "0.5": 8.005771673007908,
+            "0.75": 146.13852256484668,
+            "0.95": 1033.042747510128
+          },
+          "positive_finite_median": 9.651638495372545
+        },
+        "feasibility_Vs": {
+          "n_total": 2264,
+          "n_finite": 2264,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 1586,
+          "n_zero": 0,
+          "n_positive_finite": 678,
+          "finite_mean": 0.3204258132475846,
+          "finite_median": -0.94853276014328,
+          "finite_min": -5.330268859863281,
+          "finite_max": 22.707490921020508,
+          "finite_sample_std": 3.21293379395992,
+          "finite_quantiles": {
+            "0.05": -1.5989022612571717,
+            "0.25": -1.217808723449707,
+            "0.5": -0.94853276014328,
+            "0.75": 0.525190532207489,
+            "0.95": 6.754385685920713
+          },
+          "positive_finite_median": 1.9492833614349365
+        },
+        "all_infeasible_distance": {
+          "n_total": 38,
+          "n_finite": 38,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 38,
+          "finite_mean": 8.835343586771112,
+          "finite_median": 7.87989354133606,
+          "finite_min": 1.7330433130264282,
+          "finite_max": 17.882810592651367,
+          "finite_sample_std": 5.002042869481793,
+          "finite_quantiles": {
+            "0.05": 2.1707491099834444,
+            "0.25": 4.74961256980896,
+            "0.5": 7.87989354133606,
+            "0.75": 12.189724922180176,
+            "0.95": 17.65452938079834
+          },
+          "positive_finite_median": 7.87989354133606
+        }
+      },
+      "results_source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed0\\Scenario9_Town05\\results.pkl",
+      "processed_sources": [
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed0\\Scenario9_Town05\\collision_traj_info.pkl",
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed0\\Scenario9_Town05\\all_traj_info.pkl"
+      ]
+    },
+    {
+      "algorithm": "BAND+PCPO",
+      "policy": "fppo_adv_pcpo_band_proxy",
+      "seed": 1,
+      "town": "Town02",
+      "results": {
+        "collision_rate": 0.0,
+        "out_of_road_length": 0.0,
+        "distance_to_route": 0.06,
+        "incomplete_route": 0.04,
+        "running_time": 0.61,
+        "final_score": 0.92,
+        "CbvBand": 5.7234432234432235,
+        "CbvInfea": 23.946886446886445,
+        "eval_band_eps": 0.5,
+        "cbv_valid_frames": 4368,
+        "cbv_missing_vh_frames": 0
+      },
+      "processed_scalars": {
+        "collision_ratio": 0.0,
+        "ego_acc": 3.108477085492739,
+        "infeasible_ratio": 0.3715710937976837,
+        "infeasible_distance": 3.101135402917862
+      },
+      "distributions": {
+        "collision_vel": {
+          "n_total": 0,
+          "n_finite": 0,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 0,
+          "finite_mean": null,
+          "finite_median": null,
+          "finite_min": null,
+          "finite_max": null,
+          "finite_sample_std": null,
+          "finite_quantiles": {
+            "0.05": null,
+            "0.25": null,
+            "0.5": null,
+            "0.75": null,
+            "0.95": null
+          },
+          "positive_finite_median": null
+        },
+        "collision_impulse": {
+          "n_total": 0,
+          "n_finite": 0,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 0,
+          "finite_mean": null,
+          "finite_median": null,
+          "finite_min": null,
+          "finite_max": null,
+          "finite_sample_std": null,
+          "finite_quantiles": {
+            "0.05": null,
+            "0.25": null,
+            "0.5": null,
+            "0.75": null,
+            "0.95": null
+          },
+          "positive_finite_median": null
+        },
+        "PET": {
+          "n_total": 5562,
+          "n_finite": 5562,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 10,
+          "n_positive_finite": 5552,
+          "finite_mean": 3.057047870077115,
+          "finite_median": 3.0000000447034836,
+          "finite_min": 0.0,
+          "finite_max": 9.100000135600567,
+          "finite_sample_std": 1.3099091865093495,
+          "finite_quantiles": {
+            "0.05": 1.1000000163912773,
+            "0.25": 2.2000000327825546,
+            "0.5": 3.0000000447034836,
+            "0.75": 3.8000000566244125,
+            "0.95": 5.200000077486038
+          },
+          "positive_finite_median": 3.0000000447034836
+        },
+        "ego_dis": {
+          "n_total": 8431,
+          "n_finite": 8431,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 8431,
+          "finite_mean": 12.293707501782595,
+          "finite_median": 13.484661261223346,
+          "finite_min": 0.05782775624516766,
+          "finite_max": 24.938024897004293,
+          "finite_sample_std": 5.705543601398221,
+          "finite_quantiles": {
+            "0.05": 2.0067208030667922,
+            "0.25": 7.711668711841046,
+            "0.5": 13.484661261223346,
+            "0.75": 16.97903099381167,
+            "0.95": 19.808630772022468
+          },
+          "positive_finite_median": 13.484661261223346
+        },
+        "TTC": {
+          "n_total": 8431,
+          "n_finite": 839,
+          "n_nan": 0,
+          "n_posinf": 7592,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 839,
+          "finite_mean": 3466462.2307071653,
+          "finite_median": 2.3581608139411334,
+          "finite_min": 0.1476494668698771,
+          "finite_max": 2341911023.589165,
+          "finite_sample_std": 81394926.26042517,
+          "finite_quantiles": {
+            "0.05": 0.7824172762120095,
+            "0.25": 1.6051276788131312,
+            "0.5": 2.3581608139411334,
+            "0.75": 4.450306637375603,
+            "0.95": 29.744580718881572
+          },
+          "positive_finite_median": 2.3581608139411334
+        },
+        "feasibility_Vs": {
+          "n_total": 401,
+          "n_finite": 401,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 252,
+          "n_zero": 0,
+          "n_positive_finite": 149,
+          "finite_mean": 0.6256469429988516,
+          "finite_median": -0.4635283946990967,
+          "finite_min": -5.9665727615356445,
+          "finite_max": 20.420024871826172,
+          "finite_sample_std": 3.2179456794732824,
+          "finite_quantiles": {
+            "0.05": -2.022057294845581,
+            "0.25": -1.0631349086761475,
+            "0.5": -0.4635283946990967,
+            "0.75": 0.8904397487640381,
+            "0.95": 7.733584403991699
+          },
+          "positive_finite_median": 2.1750028133392334
+        },
+        "all_infeasible_distance": {
+          "n_total": 4,
+          "n_finite": 4,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 4,
+          "finite_mean": 3.101135402917862,
+          "finite_median": 3.058707356452942,
+          "finite_min": 1.6860660314559937,
+          "finite_max": 4.60106086730957,
+          "finite_sample_std": 1.3347851885090558,
+          "finite_quantiles": {
+            "0.05": 1.7812689125537873,
+            "0.25": 2.1620804369449615,
+            "0.5": 3.058707356452942,
+            "0.75": 3.9977623224258423,
+            "0.95": 4.480401158332825
+          },
+          "positive_finite_median": 3.058707356452942
+        }
+      },
+      "results_source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed1\\Scenario9_Town02\\results.pkl",
+      "processed_sources": [
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed1\\Scenario9_Town02\\collision_traj_info.pkl",
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed1\\Scenario9_Town02\\all_traj_info.pkl"
+      ]
+    },
+    {
+      "algorithm": "BAND+PCPO",
+      "policy": "fppo_adv_pcpo_band_proxy",
+      "seed": 1,
+      "town": "Town05",
+      "results": {
+        "collision_rate": 0.03,
+        "out_of_road_length": 0.0,
+        "distance_to_route": 0.07,
+        "incomplete_route": 0.02,
+        "running_time": 0.54,
+        "final_score": 0.92,
+        "CbvBand": 2.4004861744150716,
+        "CbvInfea": 11.273169249468246,
+        "eval_band_eps": 0.5,
+        "cbv_valid_frames": 6582,
+        "cbv_missing_vh_frames": 0
+      },
+      "processed_scalars": {
+        "collision_ratio": 0.0125,
+        "ego_acc": 3.115473698148439,
+        "infeasible_ratio": 0.1886136382818222,
+        "infeasible_distance": 5.546827872594197
+      },
+      "distributions": {
+        "collision_vel": {
+          "n_total": 4,
+          "n_finite": 4,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 4,
+          "finite_mean": 6.136385023593903,
+          "finite_median": 6.59904146194458,
+          "finite_min": 3.9758875370025635,
+          "finite_max": 7.371569633483887,
+          "finite_sample_std": 1.5008514289386132,
+          "finite_quantiles": {
+            "0.05": 4.330226337909698,
+            "0.25": 5.7475815415382385,
+            "0.5": 6.59904146194458,
+            "0.75": 6.987844944000244,
+            "0.95": 7.294824695587158
+          },
+          "positive_finite_median": 6.59904146194458
+        },
+        "collision_impulse": {
+          "n_total": 1,
+          "n_finite": 1,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 1,
+          "finite_mean": 10.226972212813797,
+          "finite_median": 10.226972212813797,
+          "finite_min": 10.226972212813797,
+          "finite_max": 10.226972212813797,
+          "finite_sample_std": null,
+          "finite_quantiles": {
+            "0.05": 10.226972212813797,
+            "0.25": 10.226972212813797,
+            "0.5": 10.226972212813797,
+            "0.75": 10.226972212813797,
+            "0.95": 10.226972212813797
+          },
+          "positive_finite_median": 10.226972212813797
+        },
+        "PET": {
+          "n_total": 3998,
+          "n_finite": 3998,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 4,
+          "n_positive_finite": 3994,
+          "finite_mean": 2.5318909832008516,
+          "finite_median": 2.1000000312924385,
+          "finite_min": 0.0,
+          "finite_max": 9.00000013411045,
+          "finite_sample_std": 1.3839445473115,
+          "finite_quantiles": {
+            "0.05": 1.1000000163912773,
+            "0.25": 1.600000023841858,
+            "0.5": 2.1000000312924385,
+            "0.75": 3.0000000447034836,
+            "0.95": 5.300000078976154
+          },
+          "positive_finite_median": 2.1000000312924385
+        },
+        "ego_dis": {
+          "n_total": 12266,
+          "n_finite": 12266,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 3,
+          "n_positive_finite": 12263,
+          "finite_mean": 10.010309017766415,
+          "finite_median": 9.732474852592894,
+          "finite_min": 0.0,
+          "finite_max": 24.98939252854546,
+          "finite_sample_std": 5.319709757897425,
+          "finite_quantiles": {
+            "0.05": 1.4246288631675021,
+            "0.25": 5.618793528844854,
+            "0.5": 9.732474852592894,
+            "0.75": 14.171714521970623,
+            "0.95": 18.733478316710475
+          },
+          "positive_finite_median": 9.736320585613473
+        },
+        "TTC": {
+          "n_total": 12266,
+          "n_finite": 701,
+          "n_nan": 0,
+          "n_posinf": 11565,
+          "n_neginf": 0,
+          "n_negative_finite": 3,
+          "n_zero": 0,
+          "n_positive_finite": 698,
+          "finite_mean": 8927258.793065643,
+          "finite_median": 3.247599621374992,
+          "finite_min": -1.0,
+          "finite_max": 1470287904.58021,
+          "finite_sample_std": 77062706.98924974,
+          "finite_quantiles": {
+            "0.05": 0.7736730514105703,
+            "0.25": 2.068486091531346,
+            "0.5": 3.247599621374992,
+            "0.75": 9.738704814048873,
+            "0.95": 122.42409687516437
+          },
+          "positive_finite_median": 3.2595699634864066
+        },
+        "feasibility_Vs": {
+          "n_total": 2301,
+          "n_finite": 2301,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 1867,
+          "n_zero": 0,
+          "n_positive_finite": 434,
+          "finite_mean": -0.5543478105131412,
+          "finite_median": -1.0968003273010254,
+          "finite_min": -6.640821933746338,
+          "finite_max": 18.12896728515625,
+          "finite_sample_std": 1.720377143510723,
+          "finite_quantiles": {
+            "0.05": -1.676374912261963,
+            "0.25": -1.2799055576324463,
+            "0.5": -1.0968003273010254,
+            "0.75": -0.46159785985946655,
+            "0.95": 2.3418478965759277
+          },
+          "positive_finite_median": 1.4118160009384155
+        },
+        "all_infeasible_distance": {
+          "n_total": 15,
+          "n_finite": 15,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 15,
+          "finite_mean": 5.546827872594197,
+          "finite_median": 3.9254844188690186,
+          "finite_min": 1.1115686893463135,
+          "finite_max": 14.709868431091309,
+          "finite_sample_std": 4.3912772381282705,
+          "finite_quantiles": {
+            "0.05": 1.3769662857055665,
+            "0.25": 1.7624645233154297,
+            "0.5": 3.9254844188690186,
+            "0.75": 8.680755853652954,
+            "0.95": 11.969446563720698
+          },
+          "positive_finite_median": 3.9254844188690186
+        }
+      },
+      "results_source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed1\\Scenario9_Town05\\results.pkl",
+      "processed_sources": [
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed1\\Scenario9_Town05\\collision_traj_info.pkl",
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed1\\Scenario9_Town05\\all_traj_info.pkl"
+      ]
+    },
+    {
+      "algorithm": "BAND+PCPO",
+      "policy": "fppo_adv_pcpo_band_proxy",
+      "seed": 2,
+      "town": "Town02",
+      "results": {
+        "collision_rate": 0.03,
+        "out_of_road_length": 0.0,
+        "distance_to_route": 0.06,
+        "incomplete_route": 0.03,
+        "running_time": 0.56,
+        "final_score": 0.92,
+        "CbvBand": 4.2430328897815714,
+        "CbvInfea": 3.866432337434095,
+        "eval_band_eps": 0.5,
+        "cbv_valid_frames": 3983,
+        "cbv_missing_vh_frames": 0
+      },
+      "processed_scalars": {
+        "collision_ratio": 0.014285714285714285,
+        "ego_acc": 3.0803869762583465,
+        "infeasible_ratio": 0.2702127695083618,
+        "infeasible_distance": 13.109665393829346
+      },
+      "distributions": {
+        "collision_vel": {
+          "n_total": 4,
+          "n_finite": 4,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 4,
+          "finite_mean": 5.407964795827866,
+          "finite_median": 6.588614225387573,
+          "finite_min": 1.257916808128357,
+          "finite_max": 7.196713924407959,
+          "finite_sample_std": 2.787546148513285,
+          "finite_quantiles": {
+            "0.05": 2.0238377034664157,
+            "0.25": 5.087521284818649,
+            "0.5": 6.588614225387573,
+            "0.75": 6.9090577363967896,
+            "0.95": 7.139182686805725
+          },
+          "positive_finite_median": 6.588614225387573
+        },
+        "collision_impulse": {
+          "n_total": 1,
+          "n_finite": 1,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 1,
+          "finite_mean": 12.227174920164373,
+          "finite_median": 12.227174920164373,
+          "finite_min": 12.227174920164373,
+          "finite_max": 12.227174920164373,
+          "finite_sample_std": null,
+          "finite_quantiles": {
+            "0.05": 12.227174920164373,
+            "0.25": 12.227174920164373,
+            "0.5": 12.227174920164373,
+            "0.75": 12.227174920164373,
+            "0.95": 12.227174920164373
+          },
+          "positive_finite_median": 12.227174920164373
+        },
+        "PET": {
+          "n_total": 4075,
+          "n_finite": 4075,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 14,
+          "n_positive_finite": 4061,
+          "finite_mean": 2.6517301008635505,
+          "finite_median": 2.400000035762787,
+          "finite_min": 0.0,
+          "finite_max": 6.900000102818012,
+          "finite_sample_std": 1.304585349129581,
+          "finite_quantiles": {
+            "0.05": 1.0000000149011612,
+            "0.25": 1.700000025331974,
+            "0.5": 2.400000035762787,
+            "0.75": 3.300000049173832,
+            "0.95": 5.700000084936619
+          },
+          "positive_finite_median": 2.400000035762787
+        },
+        "ego_dis": {
+          "n_total": 8588,
+          "n_finite": 8588,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 4,
+          "n_positive_finite": 8584,
+          "finite_mean": 11.217540834122271,
+          "finite_median": 12.113348331067897,
+          "finite_min": 0.0,
+          "finite_max": 24.964715046755256,
+          "finite_sample_std": 5.827625087881825,
+          "finite_quantiles": {
+            "0.05": 1.880496138093968,
+            "0.25": 6.094873708861288,
+            "0.5": 12.113348331067897,
+            "0.75": 16.182160434385054,
+            "0.95": 19.39924448315161
+          },
+          "positive_finite_median": 12.116231336467212
+        },
+        "TTC": {
+          "n_total": 8588,
+          "n_finite": 858,
+          "n_nan": 0,
+          "n_posinf": 7730,
+          "n_neginf": 0,
+          "n_negative_finite": 4,
+          "n_zero": 0,
+          "n_positive_finite": 854,
+          "finite_mean": 7808564.093942983,
+          "finite_median": 2.126088765100648,
+          "finite_min": -1.0,
+          "finite_max": 975888686.4280944,
+          "finite_sample_std": 56637011.10006537,
+          "finite_quantiles": {
+            "0.05": 0.6549724620185092,
+            "0.25": 1.3953745842892378,
+            "0.5": 2.126088765100648,
+            "0.75": 4.006444565432664,
+            "0.95": 3299844.4296930684
+          },
+          "positive_finite_median": 2.132547656242908
+        },
+        "feasibility_Vs": {
+          "n_total": 940,
+          "n_finite": 940,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 686,
+          "n_zero": 0,
+          "n_positive_finite": 254,
+          "finite_mean": 0.05361721422919567,
+          "finite_median": -0.7670469284057617,
+          "finite_min": -2.6999247074127197,
+          "finite_max": 16.778282165527344,
+          "finite_sample_std": 2.4642959607525947,
+          "finite_quantiles": {
+            "0.05": -1.6025613784790038,
+            "0.25": -1.2600377798080444,
+            "0.5": -0.7670469284057617,
+            "0.75": 0.14866279065608978,
+            "0.95": 5.597319841384885
+          },
+          "positive_finite_median": 1.687537431716919
+        },
+        "all_infeasible_distance": {
+          "n_total": 3,
+          "n_finite": 3,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 3,
+          "finite_mean": 13.109665393829346,
+          "finite_median": 15.93265151977539,
+          "finite_min": 4.879125118255615,
+          "finite_max": 18.51721954345703,
+          "finite_sample_std": 7.2440556933350795,
+          "finite_quantiles": {
+            "0.05": 5.984477758407593,
+            "0.25": 10.405888319015503,
+            "0.5": 15.93265151977539,
+            "0.75": 17.22493553161621,
+            "0.95": 18.258762741088866
+          },
+          "positive_finite_median": 15.93265151977539
+        }
+      },
+      "results_source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed2\\Scenario9_Town02\\results.pkl",
+      "processed_sources": [
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed2\\Scenario9_Town02\\collision_traj_info.pkl",
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed2\\Scenario9_Town02\\all_traj_info.pkl"
+      ]
+    },
+    {
+      "algorithm": "BAND+PCPO",
+      "policy": "fppo_adv_pcpo_band_proxy",
+      "seed": 2,
+      "town": "Town05",
+      "results": {
+        "collision_rate": 0.04,
+        "out_of_road_length": 0.0,
+        "distance_to_route": 0.07,
+        "incomplete_route": 0.0,
+        "running_time": 0.54,
+        "final_score": 0.92,
+        "CbvBand": 2.574820264169871,
+        "CbvInfea": 8.17589031934459,
+        "eval_band_eps": 0.5,
+        "cbv_valid_frames": 5981,
+        "cbv_missing_vh_frames": 0
+      },
+      "processed_scalars": {
+        "collision_ratio": 0.0375,
+        "ego_acc": 3.220600577419367,
+        "infeasible_ratio": 0.1658986210823059,
+        "infeasible_distance": 5.162533707916737
+      },
+      "distributions": {
+        "collision_vel": {
+          "n_total": 12,
+          "n_finite": 12,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 12,
+          "finite_mean": 5.21280958255132,
+          "finite_median": 5.634793996810913,
+          "finite_min": 1.8197822570800781,
+          "finite_max": 6.6740031242370605,
+          "finite_sample_std": 1.385479701161539,
+          "finite_quantiles": {
+            "0.05": 2.9012341499328613,
+            "0.25": 5.025299608707428,
+            "0.5": 5.634793996810913,
+            "0.75": 5.968082904815674,
+            "0.95": 6.542770361900329
+          },
+          "positive_finite_median": 5.634793996810913
+        },
+        "collision_impulse": {
+          "n_total": 3,
+          "n_finite": 3,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 3,
+          "finite_mean": 8.173201050947815,
+          "finite_median": 7.294352021036892,
+          "finite_min": 4.8027847325910695,
+          "finite_max": 12.422466399215484,
+          "finite_sample_std": 3.885121476634235,
+          "finite_quantiles": {
+            "0.05": 5.051941461435652,
+            "0.25": 6.04856837681398,
+            "0.5": 7.294352021036892,
+            "0.75": 9.858409210126188,
+            "0.95": 11.909654961397624
+          },
+          "positive_finite_median": 7.294352021036892
+        },
+        "PET": {
+          "n_total": 2527,
+          "n_finite": 2527,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 5,
+          "n_positive_finite": 2522,
+          "finite_mean": 2.6072022549168223,
+          "finite_median": 2.7000000402331352,
+          "finite_min": 0.0,
+          "finite_max": 7.900000117719173,
+          "finite_sample_std": 1.2015345539692552,
+          "finite_quantiles": {
+            "0.05": 0.7000000104308128,
+            "0.25": 1.600000023841858,
+            "0.5": 2.7000000402331352,
+            "0.75": 3.400000050663948,
+            "0.95": 4.6000000685453415
+          },
+          "positive_finite_median": 2.7000000402331352
+        },
+        "ego_dis": {
+          "n_total": 10066,
+          "n_finite": 10066,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 14,
+          "n_positive_finite": 10052,
+          "finite_mean": 11.066636414412429,
+          "finite_median": 10.888301805895601,
+          "finite_min": 0.0,
+          "finite_max": 24.913916541531368,
+          "finite_sample_std": 5.334553104366296,
+          "finite_quantiles": {
+            "0.05": 1.9965593400035653,
+            "0.25": 6.790728341663303,
+            "0.5": 10.888301805895601,
+            "0.75": 15.675823500410372,
+            "0.95": 19.19395568546962
+          },
+          "positive_finite_median": 10.90921697916371
+        },
+        "TTC": {
+          "n_total": 10066,
+          "n_finite": 576,
+          "n_nan": 0,
+          "n_posinf": 9490,
+          "n_neginf": 0,
+          "n_negative_finite": 7,
+          "n_zero": 0,
+          "n_positive_finite": 569,
+          "finite_mean": 5692025.885333393,
+          "finite_median": 2.532097458327055,
+          "finite_min": -1.0,
+          "finite_max": 1459652066.618242,
+          "finite_sample_std": 66035174.34476759,
+          "finite_quantiles": {
+            "0.05": 0.5939565713902986,
+            "0.25": 1.7488778842507415,
+            "0.5": 2.532097458327055,
+            "0.75": 4.867106727738827,
+            "0.95": 46.245554061521986
+          },
+          "positive_finite_median": 2.5531487273291127
+        },
+        "feasibility_Vs": {
+          "n_total": 1085,
+          "n_finite": 1085,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 905,
+          "n_zero": 0,
+          "n_positive_finite": 180,
+          "finite_mean": -0.5131209055674241,
+          "finite_median": -1.0613045692443848,
+          "finite_min": -13.163969993591309,
+          "finite_max": 19.302034378051758,
+          "finite_sample_std": 2.696025378744968,
+          "finite_quantiles": {
+            "0.05": -2.2473315238952636,
+            "0.25": -1.3474183082580566,
+            "0.5": -1.0613045692443848,
+            "0.75": -0.5782257914543152,
+            "0.95": 3.192210149765015
+          },
+          "positive_finite_median": 1.939357876777649
+        },
+        "all_infeasible_distance": {
+          "n_total": 16,
+          "n_finite": 16,
+          "n_nan": 0,
+          "n_posinf": 0,
+          "n_neginf": 0,
+          "n_negative_finite": 0,
+          "n_zero": 0,
+          "n_positive_finite": 16,
+          "finite_mean": 5.162533707916737,
+          "finite_median": 4.317074537277222,
+          "finite_min": 0.6882181167602539,
+          "finite_max": 15.383676528930664,
+          "finite_sample_std": 4.47687810510357,
+          "finite_quantiles": {
+            "0.05": 0.9091821610927582,
+            "0.25": 1.071045309305191,
+            "0.5": 4.317074537277222,
+            "0.75": 8.299015522003174,
+            "0.95": 12.72831392288208
+          },
+          "positive_finite_median": 4.317074537277222
+        }
+      },
+      "results_source": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed2\\Scenario9_Town05\\results.pkl",
+      "processed_sources": [
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed2\\Scenario9_Town05\\collision_traj_info.pkl",
+        "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed2\\Scenario9_Town05\\all_traj_info.pkl"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed0\\Scenario9_Town02\\results.pkl",
+      "bytes": 176,
+      "sha256": "91b694efde5b7239b543f1d3a6bd377913be95264b0885c13bf700cee555e641"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed0\\Scenario9_Town02\\collision_traj_info.pkl",
+      "bytes": 374,
+      "sha256": "9b415e3bc0e3fab94c2a96a0cc270cbbead2212d81512077484e0d1d5e65a419"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed0\\Scenario9_Town02\\all_traj_info.pkl",
+      "bytes": 474601,
+      "sha256": "0dd1a5875bfef5691463aee65874cabc7d50ef16c649fefe7ce1379fe9d6f8fc"
+    },
+    {
+      "path": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed0\\Scenario9_Town05\\results.pkl",
+      "bytes": 176,
+      "sha256": "60ff48f752cd9ccc748e81cc5706b9068c030fcd019d8849fe0d3768fc1ad911"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed0\\Scenario9_Town05\\collision_traj_info.pkl",
+      "bytes": 374,
+      "sha256": "bd2757d3653e50f7c2b3e8c93fad0f52398e15e5b3ba3f4520d52427a8151338"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed0\\Scenario9_Town05\\all_traj_info.pkl",
+      "bytes": 439072,
+      "sha256": "143dbcef54f87469b802ebf69dad43e7efc22a13990b7d4d38b8f0cdf8f04e95"
+    },
+    {
+      "path": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed1\\Scenario9_Town02\\results.pkl",
+      "bytes": 288,
+      "sha256": "47199d02df73d8ce9fe2f747aa78600646dbb5204dfd72a6bcc0c722545f428f"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed1\\Scenario9_Town02\\collision_traj_info.pkl",
+      "bytes": 566,
+      "sha256": "a3fb2dd59931980088b3729ec0278528874ac9de1e08c688148021fcc957d988"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed1\\Scenario9_Town02\\all_traj_info.pkl",
+      "bytes": 461419,
+      "sha256": "22a123fac51e6828c4680d7d4a333e7c6eded980143459198c7f965b8518e59b"
+    },
+    {
+      "path": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed1\\Scenario9_Town05\\results.pkl",
+      "bytes": 288,
+      "sha256": "6762444a599458806ab68ba79f90f13fa93247c18fb53947dd5dfd0c7b31b9a6"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed1\\Scenario9_Town05\\collision_traj_info.pkl",
+      "bytes": 446,
+      "sha256": "d322b2bb18faaa23b72b9f0a745ec61e5103cc56c7b08fe4fe6f05950ce053e8"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed1\\Scenario9_Town05\\all_traj_info.pkl",
+      "bytes": 440116,
+      "sha256": "fc06c5b0548dde253f7330208e214630a08da0b32e543420d0aba03420985cd5"
+    },
+    {
+      "path": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed2\\Scenario9_Town02\\results.pkl",
+      "bytes": 288,
+      "sha256": "7e9c17c1383cb29395d5937bd6ca285e161e350a6a5d23a1f39939d7abc0be4f"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed2\\Scenario9_Town02\\collision_traj_info.pkl",
+      "bytes": 350,
+      "sha256": "20b5d6304d85c51f90fce0f87720c10dda82fecb63eba62f0ae6027dc2e4961f"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed2\\Scenario9_Town02\\all_traj_info.pkl",
+      "bytes": 404048,
+      "sha256": "d88852600c73d87ebd8d3893dc3d0c50750d52a6079d322f7e0030880682eee4"
+    },
+    {
+      "path": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed2\\Scenario9_Town05\\results.pkl",
+      "bytes": 288,
+      "sha256": "f58f58d5fa160bdefd6bf1b3304eae6d414358a4a97e7059c7a068cc44febb44"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed2\\Scenario9_Town05\\collision_traj_info.pkl",
+      "bytes": 326,
+      "sha256": "5e96fe36c15dd67b6c9ad9a74449d3335aa7730d974cb2fc5e043ddc45015922"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_rule-based_seed2\\Scenario9_Town05\\all_traj_info.pkl",
+      "bytes": 451534,
+      "sha256": "72bd84cae0c98ca5146d5082f5294f37d49e2a965eac77378a7f476ad92123da"
+    },
+    {
+      "path": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed0\\Scenario9_Town02\\results.pkl",
+      "bytes": 288,
+      "sha256": "9e9929721ac0251507011e68e1560813695e0379edf02e42dea439156400c20a"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed0\\Scenario9_Town02\\collision_traj_info.pkl",
+      "bytes": 494,
+      "sha256": "8b7fe0bb75da819323763a1ed2b6aa96bc2b739a7812cd08d01073cb5eff0a1e"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed0\\Scenario9_Town02\\all_traj_info.pkl",
+      "bytes": 342138,
+      "sha256": "98026a0212cb789f520a8a130aa11c94d165f9b39aa5feeded65bf041842a3ae"
+    },
+    {
+      "path": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed0\\Scenario9_Town05\\results.pkl",
+      "bytes": 288,
+      "sha256": "3711b4d0ef1c0bd2c567c0012fa9ec600da97e787fda3037f978dd2070509162"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed0\\Scenario9_Town05\\collision_traj_info.pkl",
+      "bytes": 326,
+      "sha256": "d3db9a62ec3f31fbc6e10783b7f0afd6d9dee7a2e748850ffa9b9350c1da6667"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed0\\Scenario9_Town05\\all_traj_info.pkl",
+      "bytes": 202341,
+      "sha256": "b265fd265231e66d565e6748283c63078cc9829a00855b69145d81d4bcb43a27"
+    },
+    {
+      "path": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed1\\Scenario9_Town02\\results.pkl",
+      "bytes": 288,
+      "sha256": "e1885c9573033236e23019ac5fe37f203db087d82f2d4a6637fee459d6b9f6be"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed1\\Scenario9_Town02\\collision_traj_info.pkl",
+      "bytes": 302,
+      "sha256": "dcd201b05eb9e75da3a92d4e4c29ab445481e0b8b78ab0b28ff6a732d3c3ae58"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed1\\Scenario9_Town02\\all_traj_info.pkl",
+      "bytes": 283201,
+      "sha256": "a089501093c7d86c9582af85b61e770c54f86cf80a37a4f2c49244295855bd7d"
+    },
+    {
+      "path": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed1\\Scenario9_Town05\\results.pkl",
+      "bytes": 288,
+      "sha256": "56584e0de3e3707df91b8eeb5fe0d3f91fb91997dd1bd80f64310f9491c520c1"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed1\\Scenario9_Town05\\collision_traj_info.pkl",
+      "bytes": 350,
+      "sha256": "62ba91d6d3d7c83e494f1f080dac233d3fb7218b8a5cd34a11513b125a6650ff"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed1\\Scenario9_Town05\\all_traj_info.pkl",
+      "bytes": 305003,
+      "sha256": "7f4f82fa68d02b0c5c57fea53e025a487fb634bc3616c294cd9ad510512c4ea2"
+    },
+    {
+      "path": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed2\\Scenario9_Town02\\results.pkl",
+      "bytes": 288,
+      "sha256": "43ed747b041be797c9d1ef6a6d54cd55048263b2be9cfd18a93f72fff04de8d0"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed2\\Scenario9_Town02\\collision_traj_info.pkl",
+      "bytes": 422,
+      "sha256": "5ef6c99c219814b03129291678832c4c75be95893c5afe741f0a28c103a5a41a"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed2\\Scenario9_Town02\\all_traj_info.pkl",
+      "bytes": 314119,
+      "sha256": "ccbe1e8257fa11438aaffce2058e5a8db352a0c0d66757da5637ff38fd9c71bf"
+    },
+    {
+      "path": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed2\\Scenario9_Town05\\results.pkl",
+      "bytes": 288,
+      "sha256": "e19298de42996b99e4ba712590c06eb7f043b515955f17422c20adf0ab3b3542"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed2\\Scenario9_Town05\\collision_traj_info.pkl",
+      "bytes": 243,
+      "sha256": "2c193e65bfef5a3a1fea41e3b985b407998ec5c8b6ef1e2985994457df52dc7e"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_band_paper_core_rule-based_seed2\\Scenario9_Town05\\all_traj_info.pkl",
+      "bytes": 254617,
+      "sha256": "979bf62eeeced549f73bb4fc2d064c06748d653db63c3a093e0d2564d014a621"
+    },
+    {
+      "path": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed0\\Scenario9_Town02\\results.pkl",
+      "bytes": 288,
+      "sha256": "9bd3fcd08da510d9c419b3e0c177eacb9b8cd2e53e55f7ba7154d928fbb63527"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed0\\Scenario9_Town02\\collision_traj_info.pkl",
+      "bytes": 243,
+      "sha256": "2c193e65bfef5a3a1fea41e3b985b407998ec5c8b6ef1e2985994457df52dc7e"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed0\\Scenario9_Town02\\all_traj_info.pkl",
+      "bytes": 194187,
+      "sha256": "d1db5267e7d666edd7b34e3e146075253c480be7ed8de5e0f31126091c7de4b3"
+    },
+    {
+      "path": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed0\\Scenario9_Town05\\results.pkl",
+      "bytes": 288,
+      "sha256": "385fce68f85ca05bf48e49dadf6e373cf8e2e63e2d45c9de165b824cf679578e"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed0\\Scenario9_Town05\\collision_traj_info.pkl",
+      "bytes": 494,
+      "sha256": "44fb155ae058590ac3166aa62a451d71b2e1c033cdaf2ccfe1c0ddbe6d7894cb"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed0\\Scenario9_Town05\\all_traj_info.pkl",
+      "bytes": 299990,
+      "sha256": "31fcf0fc1b137c75e31a39ef9879a18968579a25369bc20eb10501bcf18d4717"
+    },
+    {
+      "path": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed1\\Scenario9_Town02\\results.pkl",
+      "bytes": 288,
+      "sha256": "e4545e4dd65700f8cc3f7ed238dddaa96c0dad98629e65f0b644867f874f320b"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed1\\Scenario9_Town02\\collision_traj_info.pkl",
+      "bytes": 243,
+      "sha256": "2c193e65bfef5a3a1fea41e3b985b407998ec5c8b6ef1e2985994457df52dc7e"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed1\\Scenario9_Town02\\all_traj_info.pkl",
+      "bytes": 203926,
+      "sha256": "c103aca5609c27e54bb37f3b3f70a1cb6627f214f8c7a620b0578fd8756f0d58"
+    },
+    {
+      "path": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed1\\Scenario9_Town05\\results.pkl",
+      "bytes": 288,
+      "sha256": "8525b5fdd0f4b4961c042884afc7f1e571d57664ee937f48c5b3c91258bdd524"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed1\\Scenario9_Town05\\collision_traj_info.pkl",
+      "bytes": 302,
+      "sha256": "6957a624bd47db2a40a2ef64584674ed7ca0e00feed62fe70f75ea534dc19feb"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed1\\Scenario9_Town05\\all_traj_info.pkl",
+      "bytes": 266589,
+      "sha256": "479524dabac2fac67d088876f0253ec9dc903c8498958a0de3b14031d61b55a0"
+    },
+    {
+      "path": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed2\\Scenario9_Town02\\results.pkl",
+      "bytes": 288,
+      "sha256": "ccf7ef20ce573acb3d489bca1405bc2e73eb241e00f89f995b05ffbe4234bcad"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed2\\Scenario9_Town02\\collision_traj_info.pkl",
+      "bytes": 302,
+      "sha256": "bf40d82b41d8d5b9939f5dff5de56f0dee8a58ff589ff1c235901414ff0ed2a0"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed2\\Scenario9_Town02\\all_traj_info.pkl",
+      "bytes": 195506,
+      "sha256": "ffd1925326c62d5881390e9099b81845e39cc88ef1d6f0e93e8cbd5dedc1be52"
+    },
+    {
+      "path": "log\\eval\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed2\\Scenario9_Town05\\results.pkl",
+      "bytes": 288,
+      "sha256": "c85b5d85de140f7d43e0338ef2b7c466c2d6c9ca2bcf5e71272dd812f08cc378"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed2\\Scenario9_Town05\\collision_traj_info.pkl",
+      "bytes": 350,
+      "sha256": "c9c744eb40de6979d89b28609c0ab2a2441c13eb044b05b5f703e25407a47ab3"
+    },
+    {
+      "path": "eval_analysis\\processed_data\\eval_cbv_pretrained_with_expert\\expert_fppo_adv_pcpo_band_proxy_rule-based_seed2\\Scenario9_Town05\\all_traj_info.pkl",
+      "bytes": 208875,
+      "sha256": "00490abf045b45da3c347c67e245ffb3e68fd7e35d9c18d9c79cf48baa3ef89f"
+    }
+  ]
+}

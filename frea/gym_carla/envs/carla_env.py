@@ -85,6 +85,7 @@ class CarlaEnv(gym.Env):
 
         # for CBV
         self.CBVs_select_method = env_params['CBV_selection']
+        self.cbv_candidate_counts = env_params.get('cbv_candidate_counts')
         self.goal_point_radius = env_params['goal_point_radius']
 
         # scenario manager
@@ -202,6 +203,8 @@ class CarlaEnv(gym.Env):
                 self.ego_vehicle, self.goal_waypoint,
                 self.search_radius, self.ego_length
             )
+            if self.cbv_candidate_counts is not None:
+                self.cbv_candidate_counts[len(CBV_candidates)] += 1
             if CBV_candidates:
                 # selecting the CBV
                 # 1.Rule-based

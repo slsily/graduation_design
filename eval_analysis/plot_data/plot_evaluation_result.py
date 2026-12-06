@@ -307,7 +307,11 @@ def process_result(args):
 def plot_results(name, results, scenario_map, activate_per=True):
     print('>>', "{:<8}: {:<17}".format(str(name), str(scenario_map)), end=" ")
     for key, value in results.items():
-        if activate_per:
+        if key in ('CbvBand', 'CbvInfea'):
+            percentage = 'N/A' if value is None else round(value, 2)
+        elif key in ('eval_band_eps', 'cbv_valid_frames', 'cbv_missing_vh_frames'):
+            percentage = value
+        elif activate_per:
             percentage = round(value * 100, 2)
         else:
             percentage = round(value, 2)

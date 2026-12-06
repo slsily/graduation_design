@@ -140,6 +140,8 @@ python train_feasibility.py
 
 ### :fire: Train adversarial policy of CBV
 
+For Baseline, paper Band core, PCPO proxy, and Band+PCPO proxy, see the [migration and usage guide](ALGORITHM_MIGRATION.md).
+
 #### Train FREA (need well-trained LFR)
 
 ``````bash
@@ -201,7 +203,7 @@ python scripts/run.py --agent_cfg ppo.yaml --scenario_cfg standard_train.yaml --
 ./CarlaUE4.sh -prefernvidia -windowed -carla-port=2000
 
 # Evaluation FREA
-python scripts/run.py --agent_cfg expert.yaml --scenario_cfg FPPO_adv_eval.yaml --mode eval --eval_mode analysis
+python scripts/run.py --agent_cfg expert.yaml --scenario_cfg fppo_adv_eval.yaml --mode eval --eval_mode analysis
 ```
 
 #### Evaluation for video visualization
@@ -211,7 +213,7 @@ python scripts/run.py --agent_cfg expert.yaml --scenario_cfg FPPO_adv_eval.yaml 
 ./CarlaUE4.sh -prefernvidia -windowed -carla-port=2000
 
 # Evaluation FREA
-python scripts/run.py --agent_cfg expert.yaml --scenario_cfg FPPO_adv_eval.yaml --mode eval --eval_mode render
+python scripts/run.py --agent_cfg expert.yaml --scenario_cfg fppo_adv_eval.yaml --mode eval --eval_mode render
 ```
 
 ### :chart_with_upwards_trend: Results Analysis
@@ -263,7 +265,7 @@ python scripts/run.py --agent_cfg expert.yaml --scenario_cfg standard_eval.yaml 
  ./CarlaUE4.sh -prefernvidia -windowed -carla-port=2000
  
  # Visualize BEV map
- python scripts/run.py --agent_cfg expert.yaml --scenario_cfg FPPO_adv_eval.yaml --mode eval --eval_mode render
+ python scripts/run.py --agent_cfg expert.yaml --scenario_cfg fppo_adv_eval.yaml --mode eval --eval_mode render
  ```
 
 ## :bookmark: Citation

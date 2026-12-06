@@ -1,0 +1,55 @@
+# Integrated into FPPOAdv. See ALGORITHM_MIGRATION.md for usage and S4 evidence.
+# Current Baseline environment + migrated algorithm; not historical experiment reproduction.
+# Paper Eqs.(4)-(5) core only; weights from Table V; no claim of complete paper PCPO.
+scenario_type_dir: frea/scenario/config/scenario_type
+scenario_type: Scenario9_Town05_Town02_10x.json
+policy_type: fppo_adv_band_paper_core
+learnable: true
+feasibility: true
+reward_shaping: false
+route_dir: frea/scenario/scenario_data/route
+scenario_id: 9
+route_id: null
+scenario_state_dim: 24
+scenario_state_shape:
+- 4
+- 6
+scenario_action_dim: 2
+model_path: frea/scenario/scenario_data/model_ckpt/fppo_adv_band_paper_core
+model_type: cbv
+dims:
+- 256
+- 256
+train_episode:
+  Town05: 2000
+  Town02: 2000
+save_freq: 20
+buffer_capacity: 2048
+clip_epsilon: 0.2
+gamma: 0.98
+train_repeat_times: 4
+policy_lr: 0.0003
+value_lr: 0.0003
+batch_size: 256
+lambda_gae_adv: 0.98
+lambda_entropy: 0.01
+band_enabled: true
+band_mode: paper_center_linear
+band_schedule: none
+band_eps: 0.5
+band_w: 1.0
+band_far_w: 0.5
+band_inf_w: 2.0
+band_entry_enabled: false
+band_stay_enabled: false
+band_potential_enabled: false
+band_entry_bonus: 0.0
+band_stay_bonus: 0.0
+band_pot_w: 0.0
+band_scale_mode: fixed
+band_far_scale: 0.5
+band_inf_scale: 0.5
+band_far_clip: 3.0
+band_inf_clip: 2.0
+band_scale_floor: 1.0e-06
+pcpo_mode: none

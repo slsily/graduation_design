@@ -8,7 +8,9 @@
 @source  ：This project is modified from <https://github.com/trust-ai/SafeBench>
 """
 
+from collections import Counter
 import copy
+import json
 import os
 import re
 import numpy as np
@@ -34,6 +36,7 @@ from frea.scenario.scenario_data_loader import ScenarioDataLoader
 from frea.scenario.tools.scenario_utils import scenario_parse
 
 from frea.util.logger import Logger, setup_logger_kwargs
+from frea.util.cbv_metrics import get_cbv_rates
 from frea.util.metric_util import get_route_scores
 
 
@@ -379,6 +382,10 @@ class CarlaRunner:
                 score_function = get_route_scores
                 all_running_results = self.logger.add_eval_results(map_name=self.current_map, records=self.env.running_results)  # running results is growing as the evaluation goes
                 all_scores = score_function(all_running_results)  # the current statistical scores from the start to the current evaluation scenario
+                all_scores.update(get_cbv_rates(
+                    all_running_results, self.feasibility_policy,
+                    eval_band_eps=self.scenario_config.get('eval_band_eps', 0.5),
+                ))
                 self.logger.add_eval_results(map_name=self.current_map, scores=all_scores)
                 self.logger.print_eval_results(map_name=self.current_map)  # the finial eval results represent the statistical score during the whole process of evaluation
                 if len(self.env.running_results) % self.save_freq == 0 or len(data_loader) == 0:
@@ -438,6 +445,9 @@ class CarlaRunner:
             self._init_world(m_i)
             if self.eval_mode == 'render':
                 self._init_renderer()
+
+            candidate_counts = Counter() if self.scenario_config.get('log_cbv_candidate_counts') else None
+            self.env_params['cbv_candidate_counts'] = candidate_counts
 
             # create scenarios within the vectorized wrapper
             self.env = VectorWrapper(
@@ -506,6 +516,17 @@ class CarlaRunner:
                     self.collect_feasibility_data(data_loader, file_name)
             else:
                 raise NotImplementedError(f"Unsupported mode: {self.mode}.")
+
+            if candidate_counts is not None:
+                summary = {
+                    'map': m_i,
+                    'attempts': sum(candidate_counts.values()),
+                    'histogram': dict(sorted(candidate_counts.items())),
+                }
+                path = osp.join(self.logger.output_dir, 'cbv_candidate_counts.jsonl')
+                with open(path, 'a', encoding='utf-8') as output:
+                    output.write(json.dumps(summary) + '\n')
+                self.logger.log(f">> CBV candidate counts on {m_i}: {summary['histogram']} ({summary['attempts']} attempts)")
 
     def check_onpolicy(self, start_episode=None):
         onpolicy_agent = True if self.agent_policy.type == 'onpolicy' else False
